@@ -1,6 +1,11 @@
 
 import 'package:material_ui/material_ui.dart';
+import 'dart:convert';
 
+
+import 'package:share_plus/share_plus.dart';
+
+import '../services/character_export_service.dart';
 import '../models/character.dart';
 import 'character_creation_screen.dart';
 import '../data/character_database.dart';
@@ -34,6 +39,48 @@ class _CharactersScreenState extends State<CharactersScreen> {
     setState(() {
       _loadCharacters();
     });
+  }
+
+
+  // Exporta e compartilha a ficha em JSON
+  Future<void> _exportCharacterJson(Character character) async {
+    try {
+      // Converte os dados do personagem em texto JSON.
+      final jsonContent =
+          CharacterExportService.exportToJson(character);
+
+      // Prepara um nome adequado para o arquivo.
+      final safeName = character.name
+          .trim()
+          .replaceAll(RegExp(r'[\\/:*?"<>|]'), '_')
+          .replaceAll(RegExp(r'\s+'), '_');
+
+      final fileName =
+          '${safeName.isEmpty ? 'personagem' : safeName}.json';
+
+      // Transforma o conteúdo JSON em um arquivo compartilhável.
+      final file = XFile.fromData(
+        utf8.encode(jsonContent),
+        mimeType: 'application/json',
+      );
+
+      // Abre o menu de compartilhamento do aparelho.
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [file],
+          fileNameOverrides: [fileName],
+          title: 'Exportar ficha',
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Não foi possível exportar o personagem.'),
+        ),
+      );
+    }
   }
 
   // Exibe os dados de um personagem
@@ -86,6 +133,14 @@ class _CharactersScreenState extends State<CharactersScreen> {
                 Navigator.pop(dialogContext);
               },
               child: const Text('Fechar'),
+            ),
+
+            OutlinedButton.icon(
+              onPressed: () async {
+                await _exportCharacterJson(character);
+              },
+              icon: const Icon(Icons.share),
+              label: const Text('Exportar JSON'),
             ),
 
             FilledButton.icon(

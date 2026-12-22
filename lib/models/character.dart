@@ -66,9 +66,9 @@ class Character {
   }
 
   // Valores derivados
-  int get hitPoints => strength;
+  int get hitPoints => health;
 
-  int get fatiguePoints => health;
+  int get fatiguePoints => strength;
 
   double get basicSpeed => (dexterity + health) / 4;
 
