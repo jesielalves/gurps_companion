@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'character_creation_screen.dart';
 import '../widgets/menu_card.dart';
 import 'feature_screen.dart';
 
@@ -60,12 +61,12 @@ class HomeScreen extends StatelessWidget {
               description: 'Comece a criar uma nova ficha.',
 
               onTap: () {
-                openFeature(
+                Navigator.push(
                   context,
-                  'Novo personagem',
-                  'Aqui começaremos a criação de uma ficha GURPS.',
-                  Icons.person_add,
-                );
+                  MaterialPageRoute(
+                      builder: (context) => const CharacterCreationScreen(),
+                ),
+               );
               },
             ),
 

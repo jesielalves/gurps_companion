@@ -1,0 +1,326 @@
+
+import 'package:material_ui/material_ui.dart';
+
+import '../models/character.dart';
+
+class CharacterCreationScreen extends StatefulWidget {
+  const CharacterCreationScreen({super.key});
+
+  @override
+  State<CharacterCreationScreen> createState() =>
+      _CharacterCreationScreenState();
+}
+
+class _CharacterCreationScreenState
+    extends State<CharacterCreationScreen> {
+
+  // Controla os campos de texto
+  final _formKey = GlobalKey<FormState>();
+
+  final _nameController = TextEditingController();
+  final _appearanceController = TextEditingController();
+  final _historyController = TextEditingController();
+
+  // Valores iniciais dos atributos
+  int strength = 10;
+  int dexterity = 10;
+  int intelligence = 10;
+  int health = 10;
+
+  // Orçamento inicial
+  final int totalPoints = 100;
+
+  // Calcula o custo dos atributos
+int get attributePointsSpent {
+  return Character.calculateAttributeCost(strength) +
+      Character.calculateAttributeCost(dexterity) +
+      Character.calculateAttributeCost(intelligence) +
+      Character.calculateAttributeCost(health);
+}
+
+
+  // Calcula os pontos disponíveis
+  int get availablePoints {
+    return totalPoints - attributePointsSpent;
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _appearanceController.dispose();
+    _historyController.dispose();
+    super.dispose();
+  }
+
+  // Cria um controle para cada atributo
+  Widget buildAttributeControl(
+    String name,
+    int value,
+    VoidCallback decrease,
+    VoidCallback increase,
+  ) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                name,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            IconButton(
+              onPressed: decrease,
+              icon: const Icon(Icons.remove_circle_outline),
+            ),
+            Text(
+              '$value',
+              style: const TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            IconButton(
+              onPressed: increase,
+              icon: const Icon(Icons.add_circle_outline),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Constrói o personagem
+  void createCharacter() {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    final character = Character(
+      name: _nameController.text.trim(),
+      appearance: _appearanceController.text.trim(),
+      history: _historyController.text.trim(),
+      strength: strength,
+      dexterity: dexterity,
+      intelligence: intelligence,
+      health: health,
+      totalPoints: totalPoints,
+    );
+
+    if (character.availablePoints < 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'O personagem ultrapassou seu limite de pontos!',
+          ),
+        ),
+      );
+      return;
+    }
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Personagem criado!'),
+          content: Text(
+            'Nome: ${character.name}\n'
+            'Pontos totais: ${character.totalPoints}\n'
+            'Pontos gastos: ${character.attributePointsSpent}\n'
+            'Pontos disponíveis: ${character.availablePoints}',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text('Fechar'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Novo personagem'),
+      ),
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+
+            // Identificação
+            Text(
+              'Identificação',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+
+            const SizedBox(height: 12),
+
+            TextFormField(
+              controller: _nameController,
+              decoration: const InputDecoration(
+                labelText: 'Nome do personagem *',
+                border: OutlineInputBorder(),
+              ),
+              validator: (value) {
+                if (value == null || value.trim().isEmpty) {
+                  return 'Informe o nome do personagem.';
+                }
+                return null;
+              },
+            ),
+
+            const SizedBox(height: 16),
+
+            // Aparência
+            TextFormField(
+              controller: _appearanceController,
+              maxLines: 4,
+              decoration: const InputDecoration(
+                labelText: 'Aparência (opcional)',
+                alignLabelWithHint: true,
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // História
+            TextFormField(
+              controller: _historyController,
+              maxLines: 6,
+              decoration: const InputDecoration(
+                labelText: 'História (opcional)',
+                alignLabelWithHint: true,
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 28),
+
+            // Atributos
+            Text(
+              'Atributos básicos',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+
+            const SizedBox(height: 8),
+
+            buildAttributeControl(
+              'Força - ST',
+              strength,
+              () {
+                if (strength > 1) {
+                  setState(() => strength--);
+                }
+              },
+              () {
+                setState(() => strength++);
+              },
+            ),
+
+            buildAttributeControl(
+              'Destreza - DX',
+              dexterity,
+              () {
+                if (dexterity > 1) {
+                  setState(() => dexterity--);
+                }
+              },
+              () {
+                setState(() => dexterity++);
+              },
+            ),
+
+            buildAttributeControl(
+              'Inteligência - IQ',
+              intelligence,
+              () {
+                if (intelligence > 1) {
+                  setState(() => intelligence--);
+                }
+              },
+              () {
+                setState(() => intelligence++);
+              },
+            ),
+
+            buildAttributeControl(
+              'Vitalidade - HT',
+              health,
+              () {
+                if (health > 1) {
+                  setState(() => health--);
+                }
+              },
+              () {
+                setState(() => health++);
+              },
+            ),
+
+            const SizedBox(height: 24),
+
+            // Resumo dos pontos
+            Card(
+              color: Theme.of(context)
+                  .colorScheme
+                  .secondaryContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  children: [
+                    Text(
+                      'Orçamento de pontos',
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleMedium,
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    Text('Total: $totalPoints'),
+
+                    Text(
+                      'Gastos em atributos: '
+                      '$attributePointsSpent',
+                    ),
+
+                    const Divider(),
+
+                    Text(
+                      'Disponíveis: $availablePoints',
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleLarge
+                          ?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            // Botão de criação
+            FilledButton.icon(
+              onPressed: createCharacter,
+              icon: const Icon(Icons.check),
+              label: const Text('Criar personagem'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
