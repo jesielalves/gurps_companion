@@ -2,7 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'dart:convert';
 
-
+import 'package:cross_file/cross_file.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../services/character_export_service.dart';
