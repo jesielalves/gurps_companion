@@ -1,6 +1,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import '../data/character_database.dart';
 import '../models/character.dart';
 
 class CharacterCreationScreen extends StatefulWidget {
@@ -20,6 +21,8 @@ class _CharacterCreationScreenState
   final _nameController = TextEditingController();
   final _appearanceController = TextEditingController();
   final _historyController = TextEditingController();
+
+  bool _isSaving = false;
 
   // Valores iniciais dos atributos
   int strength = 10;
@@ -94,43 +97,50 @@ int get attributePointsSpent {
   }
 
   // Constrói o personagem
-  void createCharacter() {
-    if (!_formKey.currentState!.validate()) {
-      return;
-    }
+Future<void> createCharacter() async {
+  if (!_formKey.currentState!.validate()) {
+    return;
+  }
 
-    final character = Character(
-      name: _nameController.text.trim(),
-      appearance: _appearanceController.text.trim(),
-      history: _historyController.text.trim(),
-      strength: strength,
-      dexterity: dexterity,
-      intelligence: intelligence,
-      health: health,
-      totalPoints: totalPoints,
-    );
+  final character = Character(
+    name: _nameController.text.trim(),
+    appearance: _appearanceController.text.trim(),
+    history: _historyController.text.trim(),
+    strength: strength,
+    dexterity: dexterity,
+    intelligence: intelligence,
+    health: health,
+    totalPoints: totalPoints,
+  );
 
-    if (character.availablePoints < 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'O personagem ultrapassou seu limite de pontos!',
-          ),
+  if (character.availablePoints < 0) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'O personagem ultrapassou seu limite de pontos!',
         ),
-      );
-      return;
-    }
+      ),
+    );
+    return;
+  }
 
-    showDialog(
+  setState(() {
+    _isSaving = true;
+  });
+
+  try {
+    // Salva o personagem no banco de dados
+    await CharacterDatabase.instance.insertCharacter(character);
+
+    if (!mounted) return;
+
+    await showDialog<void>(
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Personagem criado!'),
+          title: const Text('Personagem salvo!'),
           content: Text(
-            'Nome: ${character.name}\n'
-            'Pontos totais: ${character.totalPoints}\n'
-            'Pontos gastos: ${character.attributePointsSpent}\n'
-            'Pontos disponíveis: ${character.availablePoints}',
+            '${character.name} foi salvo com sucesso.',
           ),
           actions: [
             TextButton(
@@ -143,7 +153,28 @@ int get attributePointsSpent {
         );
       },
     );
+
+    if (!mounted) return;
+
+    // Retorna à tela anterior
+    Navigator.pop(context);
+
+  } catch (error) {
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Erro ao salvar personagem: $error'),
+      ),
+    );
+  } finally {
+    if (mounted) {
+      setState(() {
+        _isSaving = false;
+      });
+    }
   }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -314,9 +345,21 @@ int get attributePointsSpent {
 
             // Botão de criação
             FilledButton.icon(
-              onPressed: createCharacter,
-              icon: const Icon(Icons.check),
-              label: const Text('Criar personagem'),
+              onPressed: _isSaving ? null : createCharacter,
+
+              icon: _isSaving
+              ? const SizedBox(
+                width: 18,
+                height: 18,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                ),
+              )
+              : const Icon(Icons.check),
+
+              label: Text(
+                _isSaving ? 'Salvando...' : 'Criar personagem',
+              ),
             ),
           ],
         ),

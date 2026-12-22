@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'character_creation_screen.dart';
+import 'characters_screen.dart';
 import '../widgets/menu_card.dart';
 import 'feature_screen.dart';
 
@@ -48,7 +49,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 12),
 
             Text(
-              'GURPS COMPANION - TESTE DE ATUALIZAÇÃO',
+              'GURPS COMPANION - Versão alfa',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleLarge,
             ),
@@ -78,11 +79,11 @@ class HomeScreen extends StatelessWidget {
               description: 'Consulte suas fichas salvas.',
 
               onTap: () {
-                openFeature(
+                Navigator.push(
                   context,
-                  'Meus personagens',
-                  'Aqui ficarão armazenadas suas fichas.',
-                  Icons.people,
+                  MaterialPageRoute(
+                    builder: (context) => const CharactersScreen(),
+                  ),
                 );
               },
             ),

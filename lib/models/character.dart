@@ -1,6 +1,7 @@
 
 class Character {
   // Identificação
+  final int? id;
   final String name;
 
   // Informações descritivas
@@ -8,15 +9,16 @@ class Character {
   final String history;
 
   // Atributos básicos
-  final int strength;     // Força - ST
-  final int dexterity;    // Destreza - DX
-  final int intelligence; // Inteligência - IQ
-  final int health;       // Vitalidade - HT
+  final int strength;
+  final int dexterity;
+  final int intelligence;
+  final int health;
 
   // Pontuação
   final int totalPoints;
 
   Character({
+    this.id,
     required this.name,
     this.appearance = '',
     this.history = '',
@@ -27,7 +29,6 @@ class Character {
     this.totalPoints = 100,
   });
 
-  
   // Calcula o custo de um atributo individual
   static int calculateAttributeCost(int level) {
     if (level <= 10) {
@@ -37,9 +38,8 @@ class Character {
     int cost = 0;
 
     for (int currentLevel = 11;
-         currentLevel <= level;
-         currentLevel++) {
-
+        currentLevel <= level;
+        currentLevel++) {
       if (currentLevel <= 13) {
         cost += 10;
       } else if (currentLevel <= 15) {
@@ -60,14 +60,12 @@ class Character {
         calculateAttributeCost(health);
   }
 
-
-  // Pontos disponíveis para gastar
+  // Pontos disponíveis
   int get availablePoints {
     return totalPoints - attributePointsSpent;
   }
 
-  // Valores derivados automaticamente
-
+  // Valores derivados
   int get hitPoints => strength;
 
   int get fatiguePoints => health;
@@ -75,4 +73,34 @@ class Character {
   double get basicSpeed => (dexterity + health) / 4;
 
   int get basicMove => basicSpeed.floor();
-}
+
+  // Converte o personagem em um mapa de dados
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'name': name,
+      'appearance': appearance,
+      'history': history,
+      'strength': strength,
+      'dexterity': dexterity,
+      'intelligence': intelligence,
+      'health': health,
+      'totalPoints': totalPoints,
+    };
+  }
+
+  // Reconstrói um personagem a partir de um mapa
+  factory Character.fromMap(Map<String, dynamic> map) {
+    return Character(
+      id: map['id'] as int?,
+      name: map['name'] as String,
+      appearance: map['appearance'] as String,
+      history: map['history'] as String,
+      strength: map['strength'] as int,
+      dexterity: map['dexterity'] as int,
+      intelligence: map['intelligence'] as int,
+      health: map['health'] as int,
+      totalPoints: map['totalPoints'] as int,
+    );
+  }
+} 

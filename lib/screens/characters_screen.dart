@@ -1,0 +1,214 @@
+
+import 'package:material_ui/material_ui.dart';
+
+import '../models/character.dart';
+import '../data/character_database.dart';
+
+class CharactersScreen extends StatefulWidget {
+  const CharactersScreen({super.key});
+
+  @override
+  State<CharactersScreen> createState() =>
+      _CharactersScreenState();
+}
+
+class _CharactersScreenState extends State<CharactersScreen> {
+  late Future<List<Character>> _charactersFuture;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _loadCharacters();
+  }
+
+  // Carrega os personagens do banco
+  void _loadCharacters() {
+    _charactersFuture =
+        CharacterDatabase.instance.getCharacters();
+  }
+
+  // Atualiza a lista
+  void _refreshCharacters() {
+    setState(() {
+      _loadCharacters();
+    });
+  }
+
+  // Exibe os dados de um personagem
+  void _showCharacterDetails(Character character) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(character.name),
+          content: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('Força - ST: ${character.strength}'),
+                Text('Destreza - DX: ${character.dexterity}'),
+                Text('Inteligência - IQ: ${character.intelligence}'),
+                Text('Vitalidade - HT: ${character.health}'),
+
+                const Divider(),
+
+                Text('Pontos totais: ${character.totalPoints}'),
+                Text(
+                  'Pontos gastos: ${character.attributePointsSpent}',
+                ),
+                Text(
+                  'Pontos disponíveis: ${character.availablePoints}',
+                ),
+
+                const Divider(),
+
+                Text('Aparência: ${character.appearance.isEmpty ? "Não informada" : character.appearance}'),
+
+                const SizedBox(height: 12),
+
+                Text('História: ${character.history.isEmpty ? "Não informada" : character.history}'),
+
+                const Divider(),
+
+                Text('Pontos de vida: ${character.hitPoints}'),
+                Text('Pontos de fadiga: ${character.fatiguePoints}'),
+                Text('Velocidade básica: ${character.basicSpeed}'),
+                Text('Deslocamento básico: ${character.basicMove}'),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Fechar'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  // Confirma e executa a exclusão
+  Future<void> _deleteCharacter(Character character) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Excluir personagem?'),
+          content: Text(
+            'Deseja realmente excluir "${character.name}"? '
+            'Essa ação não poderá ser desfeita.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancelar'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Excluir'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (confirm != true || character.id == null) {
+      return;
+    }
+
+    await CharacterDatabase.instance.deleteCharacter(character.id!);
+
+    if (!mounted) return;
+
+    _refreshCharacters();
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Personagem excluído.'),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Meus personagens'),
+      ),
+
+      body: FutureBuilder<List<Character>>(
+        future: _charactersFuture,
+
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+
+          if (snapshot.hasError) {
+            return const Center(
+              child: Text('Erro ao carregar personagens.'),
+            );
+          }
+
+          final characters = snapshot.data ?? [];
+
+          if (characters.isEmpty) {
+            return const Center(
+              child: Text(
+                'Nenhum personagem salvo ainda.',
+              ),
+            );
+          }
+
+          return ListView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: characters.length,
+
+            itemBuilder: (context, index) {
+              final character = characters[index];
+
+              return Card(
+                child: ListTile(
+                  leading: const CircleAvatar(
+                    child: Icon(Icons.person),
+                  ),
+
+                  title: Text(character.name),
+
+                  subtitle: Text(
+                    'ST ${character.strength} | '
+                    'DX ${character.dexterity} | '
+                    'IQ ${character.intelligence} | '
+                    'HT ${character.health}',
+                  ),
+
+                  onTap: () {
+                    _showCharacterDetails(character);
+                  },
+
+                  trailing: IconButton(
+                    icon: const Icon(
+                      Icons.delete_outline,
+                      color: Colors.red,
+                    ),
+
+                    tooltip: 'Excluir personagem',
+
+                    onPressed: () {
+                      _deleteCharacter(character);
+                    },
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
