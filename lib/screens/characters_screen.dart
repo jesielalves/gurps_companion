@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/character.dart';
+import 'character_creation_screen.dart';
 import '../data/character_database.dart';
 
 class CharactersScreen extends StatefulWidget {
@@ -39,7 +40,7 @@ class _CharactersScreenState extends State<CharactersScreen> {
   void _showCharacterDetails(Character character) {
     showDialog(
       context: context,
-      builder: (context) {
+      builder: (dialogContext) {
         return AlertDialog(
           title: Text(character.name),
           content: SingleChildScrollView(
@@ -81,8 +82,34 @@ class _CharactersScreenState extends State<CharactersScreen> {
           ),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () {
+                Navigator.pop(dialogContext);
+              },
               child: const Text('Fechar'),
+            ),
+
+            FilledButton.icon(
+              onPressed: () async {
+                // Fecha a janela de detalhes
+                Navigator.pop(dialogContext);
+
+                // Abre a tela de edição
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => CharacterCreationScreen(
+                      character: character,
+                    ),
+                  ),
+                );
+
+                // Atualiza a lista ao retornar
+                if (!mounted) return;
+
+                _refreshCharacters();
+              },
+              icon: const Icon(Icons.edit),
+              label: const Text('Editar'),
             ),
           ],
         );

@@ -5,7 +5,9 @@ import '../data/character_database.dart';
 import '../models/character.dart';
 
 class CharacterCreationScreen extends StatefulWidget {
-  const CharacterCreationScreen({super.key});
+  final Character? character;
+  
+  const CharacterCreationScreen({super.key, this.character,});
 
   @override
   State<CharacterCreationScreen> createState() =>
@@ -31,7 +33,7 @@ class _CharacterCreationScreenState
   int health = 10;
 
   // Orçamento inicial
-  final int totalPoints = 100;
+  late int totalPoints;
 
   // Calcula o custo dos atributos
 int get attributePointsSpent {
@@ -45,6 +47,30 @@ int get attributePointsSpent {
   // Calcula os pontos disponíveis
   int get availablePoints {
     return totalPoints - attributePointsSpent;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    final character = widget.character;
+
+    // Se estiver editando, recupera os dados existentes
+    if (character != null) {
+      _nameController.text = character.name;
+      _appearanceController.text = character.appearance;
+      _historyController.text = character.history;
+
+      strength = character.strength;
+      dexterity = character.dexterity;
+      intelligence = character.intelligence;
+      health = character.health;
+
+      totalPoints = character.totalPoints;
+    } else {
+      // Se for uma ficha nova
+      totalPoints = 100;
+    }
   }
 
   @override
@@ -97,91 +123,90 @@ int get attributePointsSpent {
   }
 
   // Constrói o personagem
-Future<void> createCharacter() async {
-  if (!_formKey.currentState!.validate()) {
-    return;
-  }
 
-  final character = Character(
-    name: _nameController.text.trim(),
-    appearance: _appearanceController.text.trim(),
-    history: _historyController.text.trim(),
-    strength: strength,
-    dexterity: dexterity,
-    intelligence: intelligence,
-    health: health,
-    totalPoints: totalPoints,
-  );
+  Future<void> createCharacter() async {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
 
-  if (character.availablePoints < 0) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'O personagem ultrapassou seu limite de pontos!',
-        ),
-      ),
+    final character = Character(
+      id: widget.character?.id,
+      name: _nameController.text.trim(),
+      appearance: _appearanceController.text.trim(),
+      history: _historyController.text.trim(),
+      strength: strength,
+      dexterity: dexterity,
+      intelligence: intelligence,
+      health: health,
+      totalPoints: totalPoints,
     );
-    return;
-  }
 
-  setState(() {
-    _isSaving = true;
-  });
-
-  try {
-    // Salva o personagem no banco de dados
-    await CharacterDatabase.instance.insertCharacter(character);
-
-    if (!mounted) return;
-
-    await showDialog<void>(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text('Personagem salvo!'),
+    if (character.availablePoints < 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
           content: Text(
-            '${character.name} foi salvo com sucesso.',
+            'O personagem ultrapassou seu limite de pontos!',
           ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: const Text('Fechar'),
-            ),
-          ],
-        );
-      },
-    );
+        ),
+      );
+      return;
+    }
 
-    if (!mounted) return;
+    setState(() {
+      _isSaving = true;
+    });
 
-    // Retorna à tela anterior
-    Navigator.pop(context);
+    try {
+      final isEditing = widget.character != null;
 
-  } catch (error) {
-    if (!mounted) return;
+      if (isEditing) {
+        await CharacterDatabase.instance.updateCharacter(character);
+      } else {
+        await CharacterDatabase.instance.insertCharacter(character);
+      }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Erro ao salvar personagem: $error'),
-      ),
-    );
-  } finally {
-    if (mounted) {
-      setState(() {
-        _isSaving = false;
-      });
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            isEditing
+                ? 'Personagem atualizado com sucesso!'
+                : 'Personagem salvo com sucesso!',
+          ),
+        ),
+      );
+
+      Navigator.pop(context);
+
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Erro ao salvar personagem: $error'),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSaving = false;
+        });
+      }
     }
   }
-}
+
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Novo personagem'),
+          appBar: AppBar(
+          title: Text(
+            widget.character == null
+              ? 'Novo personagem'
+              : 'Editar personagem',
       ),
+    ),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -358,7 +383,11 @@ Future<void> createCharacter() async {
               : const Icon(Icons.check),
 
               label: Text(
-                _isSaving ? 'Salvando...' : 'Criar personagem',
+                _isSaving
+                    ? 'Salvando...'
+                    : widget.character == null
+                        ? 'Criar personagem'
+                        : 'Salvar alterações',
               ),
             ),
           ],

@@ -89,4 +89,26 @@ class CharacterDatabase {
       whereArgs: [id],
     );
   }
+
+  // Atualiza um personagem existente
+  Future<int> updateCharacter(Character character) async {
+    final db = await database;
+
+    if (character.id == null) {
+      throw ArgumentError(
+        'O personagem precisa ter um ID para ser atualizado.',
+      );
+    }
+
+    final data = character.toMap();
+
+    data.remove('id');
+
+    return await db.update(
+      'characters',
+      data,
+      where: 'id = ?',
+      whereArgs: [character.id],
+    );
+  }
 }
