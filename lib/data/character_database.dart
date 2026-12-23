@@ -31,10 +31,20 @@ class CharacterDatabase {
 
     return await openDatabase(
       path,
-      version: 3,
+      version: 4,
       onCreate: _createDatabase,
       onUpgrade: _upgradeDatabase,
     );
+  }
+
+  // Cria a tabela de segurança das campanhas.
+  Future<void> _createCampaignSecurityTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE campaign_security (
+        campaignId TEXT PRIMARY KEY,
+        keyBundle TEXT NOT NULL
+      )
+    ''');
   }
 
   // Cria as tabelas em uma instalação nova.
@@ -77,6 +87,8 @@ class CharacterDatabase {
       CREATE INDEX index_characters_campaign
       ON characters (campaignId)
     ''');
+
+    await _createCampaignSecurityTable(db);
   }
 
   // Atualiza bancos de versões anteriores.
@@ -169,6 +181,11 @@ class CharacterDatabase {
         ON characters (characterId)
       ''');
     }
+
+    if (oldVersion < 4) {
+      // Cria a tabela que armazenará os dados criptográficos.
+      await _createCampaignSecurityTable(db);
+    }
   }
 
   // Salva um personagem.
@@ -194,8 +211,10 @@ class CharacterDatabase {
     return result.map((map) => Character.fromMap(map)).toList();
   }
 
-
-  Future<List<Character>> getCharactersByCampaign(String campaignId) async {
+  // Recupera os personagens de uma campanha específica.
+  Future<List<Character>> getCharactersByCampaign(
+    String campaignId,
+  ) async {
     final db = await database;
 
     final result = await db.query(

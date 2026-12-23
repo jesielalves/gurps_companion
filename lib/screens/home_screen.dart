@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../widgets/menu_card.dart';
 import 'feature_screen.dart';
 import 'campaigns_screen.dart';
+import 'create_campaign_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -76,13 +77,11 @@ class HomeScreen extends StatelessWidget {
               title: 'Criar campanha',
               description: 'Crie uma campanha e torne-se o Mestre.',
               onTap: () {
-                openFeature(
+                Navigator.push(
                   context,
-                  'Criar campanha',
-                  'A criação de campanhas será disponibilizada '
-                      'após a implementação da Master Key e da '
-                      'proteção criptográfica.',
-                  Icons.add_circle,
+                  MaterialPageRoute(
+                    builder: (context) => const CreateCampaignScreen(),
+                  ),
                 );
               },
             ),
