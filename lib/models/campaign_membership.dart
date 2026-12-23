@@ -1,5 +1,4 @@
 
-import 'campaign.dart';
 
 // Define os papéis possíveis em uma campanha.
 enum CampaignRole {

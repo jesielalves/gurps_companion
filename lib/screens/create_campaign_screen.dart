@@ -15,7 +15,8 @@ class CreateCampaignScreen extends StatefulWidget {
       _CreateCampaignScreenState();
 }
 
-class _CreateCampaignScreenState extends State<CreateCampaignScreen> {
+class _CreateCampaignScreenState
+    extends State<CreateCampaignScreen> {
   final _formKey = GlobalKey<FormState>();
 
   final _nameController = TextEditingController();
@@ -49,7 +50,7 @@ class _CreateCampaignScreenState extends State<CreateCampaignScreen> {
       // 1. Gera um identificador único para a campanha.
       final campaignId = generateUuid();
 
-      // 2. Gera o par de chaves e protege a chave privada.
+      // 2. Gera as chaves criptográficas.
       final keyBundle =
           await CampaignSecurityService.createCampaignKeyBundle(
         campaignId: campaignId,
@@ -63,7 +64,7 @@ class _CreateCampaignScreenState extends State<CreateCampaignScreen> {
         createdAt: DateTime.now(),
       );
 
-      // 4. Salva campanha, vínculo de Mestre e chaves.
+      // 4. Salva campanha, vínculo e dados criptográficos.
       await CampaignDatabase.instance.insertCampaign(
         campaign,
         role: CampaignRole.master,
@@ -79,15 +80,19 @@ class _CreateCampaignScreenState extends State<CreateCampaignScreen> {
           builder: (context) => const CampaignsScreen(),
         ),
       );
-    } catch (error) {
+    } catch (error, stackTrace) {
+      // Mostra o erro real no console para diagnóstico.
+      debugPrint('ERRO AO CRIAR CAMPANHA: $error');
+      debugPrintStack(stackTrace: stackTrace);
+
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Não foi possível criar a campanha. '
-            'Verifique os dados e tente novamente.',
+            'Erro ao criar campanha: $error',
           ),
+          duration: const Duration(seconds: 10),
         ),
       );
     } finally {
@@ -203,7 +208,8 @@ class _CreateCampaignScreenState extends State<CreateCampaignScreen> {
                       ),
                       onPressed: () {
                         setState(() {
-                          _obscureConfirmation = !_obscureConfirmation;
+                          _obscureConfirmation =
+                              !_obscureConfirmation;
                         });
                       },
                     ),
