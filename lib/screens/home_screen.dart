@@ -1,19 +1,13 @@
-
-import 'dart:convert';
-
 import 'package:material_ui/material_ui.dart';
-import 'package:file_picker/file_picker.dart' as file_picker;
 
-import 'character_creation_screen.dart';
-import 'characters_screen.dart';
 import '../widgets/menu_card.dart';
 import 'feature_screen.dart';
-import '../data/character_database.dart';
-import '../services/character_import_service.dart';
+import 'campaigns_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  // Abre uma tela informativa para funcionalidades ainda não implementadas.
   void openFeature(
     BuildContext context,
     String title,
@@ -32,63 +26,6 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  
-  // Seleciona, valida e importa um personagem.
-  Future<void> importCharacter(BuildContext context) async {
-    try {
-      // Abre o seletor para escolher um único arquivo JSON.
-      final file = await file_picker.FilePicker.pickFile(
-        type: file_picker.FileType.custom,
-        allowedExtensions: ['json'],
-      );
-
-      // Se o jogador cancelar, encerra a operação.
-      if (file == null) return;
-
-      // Lê o conteúdo do arquivo.
-      final bytes = await file.readAsBytes();
-
-      // Converte os bytes em texto.
-      final jsonContent = utf8.decode(bytes);
-
-      // Valida e cria o objeto Character.
-      final character =
-          CharacterImportService.importFromJson(jsonContent);
-
-      // Salva o personagem no banco de dados local.
-      await CharacterDatabase.instance.insertCharacter(character);
-
-      if (!context.mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Personagem "${character.name}" importado com sucesso!',
-          ),
-        ),
-      );
-    } on FormatException catch (error) {
-      if (!context.mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Arquivo inválido: ${error.message}'),
-        ),
-      );
-    } catch (error) {
-      if (!context.mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Não foi possível importar o personagem.',
-          ),
-        ),
-      );
-    }
-  }
-
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -100,7 +37,6 @@ class HomeScreen extends StatelessWidget {
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
-
           children: [
             const SizedBox(height: 16),
 
@@ -120,16 +56,14 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 32),
 
             MenuCard(
-              icon: Icons.person_add,
-              title: 'Novo personagem',
-              description: 'Comece a criar uma nova ficha.',
-
+              icon: Icons.people,
+              title: 'Minhas campanhas',
+              description: 'Consulte suas campanhas e personagens.',
               onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) =>
-                        const CharacterCreationScreen(),
+                    builder: (context) => const CampaignsScreen(),
                   ),
                 );
               },
@@ -138,16 +72,17 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 12),
 
             MenuCard(
-              icon: Icons.people,
-              title: 'Meus personagens',
-              description: 'Consulte suas fichas salvas.',
-
+              icon: Icons.add_circle,
+              title: 'Criar campanha',
+              description: 'Crie uma campanha e torne-se o Mestre.',
               onTap: () {
-                Navigator.push(
+                openFeature(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const CharactersScreen(),
-                  ),
+                  'Criar campanha',
+                  'A criação de campanhas será disponibilizada '
+                      'após a implementação da Master Key e da '
+                      'proteção criptográfica.',
+                  Icons.add_circle,
                 );
               },
             ),
@@ -156,11 +91,16 @@ class HomeScreen extends StatelessWidget {
 
             MenuCard(
               icon: Icons.download,
-              title: 'Importar personagem',
-              description: 'Importe uma ficha compartilhada.',
-
+              title: 'Importar campanha',
+              description: 'Importe uma campanha compartilhada.',
               onTap: () {
-                importCharacter(context);
+                openFeature(
+                  context,
+                  'Importar campanha',
+                  'A importação de campanhas será disponibilizada '
+                      'após a implementação do formato de exportação.',
+                  Icons.download,
+                );
               },
             ),
 
@@ -170,7 +110,6 @@ class HomeScreen extends StatelessWidget {
               icon: Icons.settings,
               title: 'Configurações',
               description: 'Personalize o aplicativo.',
-
               onTap: () {
                 openFeature(
                   context,

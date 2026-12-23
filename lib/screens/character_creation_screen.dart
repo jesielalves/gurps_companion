@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 import '../data/character_database.dart';
@@ -6,8 +5,13 @@ import '../models/character.dart';
 
 class CharacterCreationScreen extends StatefulWidget {
   final Character? character;
-  
-  const CharacterCreationScreen({super.key, this.character,});
+  final String campaignId;
+
+  const CharacterCreationScreen({
+    super.key,
+    required this.campaignId,
+    this.character,
+  });
 
   @override
   State<CharacterCreationScreen> createState() =>
@@ -16,8 +20,7 @@ class CharacterCreationScreen extends StatefulWidget {
 
 class _CharacterCreationScreenState
     extends State<CharacterCreationScreen> {
-
-  // Controla os campos de texto
+  // Controla os campos de texto.
   final _formKey = GlobalKey<FormState>();
 
   final _nameController = TextEditingController();
@@ -26,25 +29,24 @@ class _CharacterCreationScreenState
 
   bool _isSaving = false;
 
-  // Valores iniciais dos atributos
+  // Valores iniciais dos atributos.
   int strength = 10;
   int dexterity = 10;
   int intelligence = 10;
   int health = 10;
 
-  // Orçamento inicial
+  // Orçamento inicial.
   late int totalPoints;
 
-  // Calcula o custo dos atributos
-int get attributePointsSpent {
-  return Character.calculateAttributeCost(strength) +
-      Character.calculateAttributeCost(dexterity) +
-      Character.calculateAttributeCost(intelligence) +
-      Character.calculateAttributeCost(health);
-}
+  // Calcula o custo dos atributos.
+  int get attributePointsSpent {
+    return Character.calculateAttributeCost(strength) +
+        Character.calculateAttributeCost(dexterity) +
+        Character.calculateAttributeCost(intelligence) +
+        Character.calculateAttributeCost(health);
+  }
 
-
-  // Calcula os pontos disponíveis
+  // Calcula os pontos disponíveis.
   int get availablePoints {
     return totalPoints - attributePointsSpent;
   }
@@ -55,7 +57,7 @@ int get attributePointsSpent {
 
     final character = widget.character;
 
-    // Se estiver editando, recupera os dados existentes
+    // Se estiver editando, recupera os dados existentes.
     if (character != null) {
       _nameController.text = character.name;
       _appearanceController.text = character.appearance;
@@ -68,7 +70,7 @@ int get attributePointsSpent {
 
       totalPoints = character.totalPoints;
     } else {
-      // Se for uma ficha nova
+      // Se for uma ficha nova.
       totalPoints = 100;
     }
   }
@@ -81,7 +83,7 @@ int get attributePointsSpent {
     super.dispose();
   }
 
-  // Cria um controle para cada atributo
+  // Cria um controle para cada atributo.
   Widget buildAttributeControl(
     String name,
     int value,
@@ -122,8 +124,7 @@ int get attributePointsSpent {
     );
   }
 
-  // Constrói o personagem
-
+  // Cria ou atualiza o personagem.
   Future<void> createCharacter() async {
     if (!_formKey.currentState!.validate()) {
       return;
@@ -131,6 +132,12 @@ int get attributePointsSpent {
 
     final character = Character(
       id: widget.character?.id,
+      characterId: widget.character?.characterId,
+
+      // Na edição, mantém a campanha original.
+      // Na criação, utiliza a campanha aberta.
+      campaignId: widget.character?.campaignId ?? widget.campaignId,
+
       name: _nameController.text.trim(),
       appearance: _appearanceController.text.trim(),
       history: _historyController.text.trim(),
@@ -178,7 +185,6 @@ int get attributePointsSpent {
       );
 
       Navigator.pop(context);
-
     } catch (error) {
       if (!mounted) return;
 
@@ -196,24 +202,22 @@ int get attributePointsSpent {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-          appBar: AppBar(
-          title: Text(
-            widget.character == null
+      appBar: AppBar(
+        title: Text(
+          widget.character == null
               ? 'Novo personagem'
               : 'Editar personagem',
+        ),
       ),
-    ),
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-
-            // Identificação
+            // Identificação.
             Text(
               'Identificação',
               style: Theme.of(context).textTheme.titleLarge,
@@ -237,7 +241,7 @@ int get attributePointsSpent {
 
             const SizedBox(height: 16),
 
-            // Aparência
+            // Aparência.
             TextFormField(
               controller: _appearanceController,
               maxLines: 4,
@@ -250,7 +254,7 @@ int get attributePointsSpent {
 
             const SizedBox(height: 16),
 
-            // História
+            // História.
             TextFormField(
               controller: _historyController,
               maxLines: 6,
@@ -263,7 +267,7 @@ int get attributePointsSpent {
 
             const SizedBox(height: 28),
 
-            // Atributos
+            // Atributos.
             Text(
               'Atributos básicos',
               style: Theme.of(context).textTheme.titleLarge,
@@ -325,7 +329,7 @@ int get attributePointsSpent {
 
             const SizedBox(height: 24),
 
-            // Resumo dos pontos
+            // Resumo dos pontos.
             Card(
               color: Theme.of(context)
                   .colorScheme
@@ -336,9 +340,7 @@ int get attributePointsSpent {
                   children: [
                     Text(
                       'Orçamento de pontos',
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleMedium,
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
 
                     const SizedBox(height: 12),
@@ -346,8 +348,7 @@ int get attributePointsSpent {
                     Text('Total: $totalPoints'),
 
                     Text(
-                      'Gastos em atributos: '
-                      '$attributePointsSpent',
+                      'Gastos em atributos: $attributePointsSpent',
                     ),
 
                     const Divider(),
@@ -368,20 +369,18 @@ int get attributePointsSpent {
 
             const SizedBox(height: 24),
 
-            // Botão de criação
+            // Botão de criação ou atualização.
             FilledButton.icon(
               onPressed: _isSaving ? null : createCharacter,
-
               icon: _isSaving
-              ? const SizedBox(
-                width: 18,
-                height: 18,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                ),
-              )
-              : const Icon(Icons.check),
-
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                      ),
+                    )
+                  : const Icon(Icons.check),
               label: Text(
                 _isSaving
                     ? 'Salvando...'
