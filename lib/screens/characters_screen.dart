@@ -9,6 +9,8 @@ import '../services/character_export_service.dart';
 import '../models/character.dart';
 import 'character_creation_screen.dart';
 import '../data/character_database.dart';
+import '../services/character_pdf_service.dart';
+import 'package:printing/printing.dart';
 
 class CharactersScreen extends StatefulWidget {
   const CharactersScreen({super.key});
@@ -83,6 +85,39 @@ class _CharactersScreenState extends State<CharactersScreen> {
     }
   }
 
+  // Gera e compartilha a ficha em PDF.
+  Future<void> _exportCharacterPdf(Character character) async {
+    try {
+      // Gera o documento PDF.
+      final pdfBytes =
+          await CharacterPdfService.generate(character);
+
+      // Prepara o nome do arquivo.
+      final safeName = character.name
+          .trim()
+          .replaceAll(RegExp(r'[\\/:*?"<>|]'), '_')
+          .replaceAll(RegExp(r'\s+'), '_');
+
+      final fileName =
+          '${safeName.isEmpty ? 'personagem' : safeName}.pdf';
+
+      // Abre a interface de compartilhamento do PDF.
+      await Printing.sharePdf(
+        bytes: pdfBytes,
+        filename: fileName,
+      );
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Não foi possível gerar o PDF.'),
+        ),
+      );
+    }
+  }
+
+
   // Exibe os dados de um personagem
   void _showCharacterDetails(Character character) {
     showDialog(
@@ -141,6 +176,14 @@ class _CharactersScreenState extends State<CharactersScreen> {
               },
               icon: const Icon(Icons.share),
               label: const Text('Exportar JSON'),
+            ),
+
+            OutlinedButton.icon(
+              onPressed: () async {
+                await _exportCharacterPdf(character);
+              },
+              icon: const Icon(Icons.picture_as_pdf),
+              label: const Text('Exportar PDF'),
             ),
 
             FilledButton.icon(
