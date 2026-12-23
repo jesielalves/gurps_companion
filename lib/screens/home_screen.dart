@@ -1,9 +1,15 @@
+
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:file_picker/file_picker.dart' as file_picker;
 
 import 'character_creation_screen.dart';
 import 'characters_screen.dart';
 import '../widgets/menu_card.dart';
 import 'feature_screen.dart';
+import '../data/character_database.dart';
+import '../services/character_import_service.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -25,6 +31,63 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
+
+  
+  // Seleciona, valida e importa um personagem.
+  Future<void> importCharacter(BuildContext context) async {
+    try {
+      // Abre o seletor para escolher um único arquivo JSON.
+      final file = await file_picker.FilePicker.pickFile(
+        type: file_picker.FileType.custom,
+        allowedExtensions: ['json'],
+      );
+
+      // Se o jogador cancelar, encerra a operação.
+      if (file == null) return;
+
+      // Lê o conteúdo do arquivo.
+      final bytes = await file.readAsBytes();
+
+      // Converte os bytes em texto.
+      final jsonContent = utf8.decode(bytes);
+
+      // Valida e cria o objeto Character.
+      final character =
+          CharacterImportService.importFromJson(jsonContent);
+
+      // Salva o personagem no banco de dados local.
+      await CharacterDatabase.instance.insertCharacter(character);
+
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Personagem "${character.name}" importado com sucesso!',
+          ),
+        ),
+      );
+    } on FormatException catch (error) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Arquivo inválido: ${error.message}'),
+        ),
+      );
+    } catch (error) {
+      if (!context.mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Não foi possível importar o personagem.',
+          ),
+        ),
+      );
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -65,9 +128,10 @@ class HomeScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (context) => const CharacterCreationScreen(),
-                ),
-               );
+                    builder: (context) =>
+                        const CharacterCreationScreen(),
+                  ),
+                );
               },
             ),
 
@@ -96,12 +160,7 @@ class HomeScreen extends StatelessWidget {
               description: 'Importe uma ficha compartilhada.',
 
               onTap: () {
-                openFeature(
-                  context,
-                  'Importar personagem',
-                  'Aqui poderemos importar fichas de outros jogadores.',
-                  Icons.download,
-                );
+                importCharacter(context);
               },
             ),
 
