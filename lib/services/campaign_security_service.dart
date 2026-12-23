@@ -86,8 +86,11 @@ class CampaignSecurityService {
     // 1. Gera o par de chaves Ed25519.
     final keyPair = await _signatureAlgorithm.newKeyPair();
 
-    // Extrai os bytes da chave privada e da chave pública.
-    final privateKeyBytes = await keyPair.extractPrivateKeyBytes();
+    // Cria uma cópia modificável dos bytes da chave privada.
+    final privateKeyBytes = List<int>.from(
+      await keyPair.extractPrivateKeyBytes(),
+    );
+
     final publicKey = await keyPair.extractPublicKey();
 
     try {
@@ -137,7 +140,7 @@ class CampaignSecurityService {
         'mac': base64Encode(encryptedPrivateKey.mac.bytes),
       };
     } finally {
-      // Limpa as cópias locais dos dados privados.
+      // Limpa a cópia local dos dados privados.
       privateKeyBytes.fillRange(0, privateKeyBytes.length, 0);
       keyPair.destroy();
     }
@@ -213,10 +216,13 @@ class CampaignSecurityService {
         mac: Mac(macBytes),
       );
 
-      privateKeyBytes = await _encryptionAlgorithm.decrypt(
-        secretBox,
-        secretKey: encryptionKey,
-        aad: _associatedData(campaignId),
+      // Cria uma cópia modificável dos bytes descriptografados.
+      privateKeyBytes = List<int>.from(
+        await _encryptionAlgorithm.decrypt(
+          secretBox,
+          secretKey: encryptionKey,
+          aad: _associatedData(campaignId),
+        ),
       );
     } catch (_) {
       throw const FormatException(
