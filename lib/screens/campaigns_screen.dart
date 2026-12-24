@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:file_picker/file_picker.dart' as file_picker;
 
-import 'campaign_administration_screen.dart';
 import '../data/campaign_database.dart';
 import '../models/campaign.dart';
 import '../services/campaign_export_service.dart';
@@ -44,7 +43,7 @@ class _CampaignsScreenState extends State<CampaignsScreen> {
   // Importa uma campanha a partir de um arquivo JSON.
   Future<void> _importCampaign() async {
     try {
-      // 1. Abre o seletor de arquivos.
+      // Abre o seletor de arquivos.
       final file = await file_picker.FilePicker.pickFile(
         type: file_picker.FileType.custom,
         allowedExtensions: ['json'],
@@ -53,15 +52,15 @@ class _CampaignsScreenState extends State<CampaignsScreen> {
       // Se o usuário cancelar, não faz nada.
       if (file == null) return;
 
-      // 2. Lê o conteúdo do arquivo.
+      // Lê o conteúdo do arquivo.
       final bytes = await file.readAsBytes();
       final jsonContent = utf8.decode(bytes);
 
-      // 3. Valida o JSON e recupera os dados.
+      // Valida o JSON e recupera os dados.
       final importedCampaign =
           CampaignImportService.importFromJson(jsonContent);
 
-      // 4. Salva a campanha como jogador neste aparelho.
+      // Salva a campanha como jogador neste aparelho.
       await CampaignDatabase.instance.importCampaign(
         campaign: importedCampaign.campaign,
         keyBundle: importedCampaign.keyBundle,
@@ -69,7 +68,7 @@ class _CampaignsScreenState extends State<CampaignsScreen> {
 
       if (!mounted) return;
 
-      // 5. Atualiza a lista.
+      // Atualiza a lista.
       setState(() {
         _loadCampaigns();
       });
@@ -101,7 +100,7 @@ class _CampaignsScreenState extends State<CampaignsScreen> {
   // Exporta e compartilha uma campanha em JSON.
   Future<void> _exportCampaign(Campaign campaign) async {
     try {
-      // 1. Recupera os dados criptográficos da campanha.
+      // Recupera os dados criptográficos da campanha.
       final keyBundle =
           await CampaignDatabase.instance.getCampaignKeyBundle(
         campaign.id,
@@ -114,13 +113,13 @@ class _CampaignsScreenState extends State<CampaignsScreen> {
         );
       }
 
-      // 2. Monta o JSON da campanha.
+      // Monta o JSON da campanha.
       final jsonContent = CampaignExportService.exportToJson(
         campaign: campaign,
         keyBundle: keyBundle,
       );
 
-      // 3. Prepara um nome seguro para o arquivo.
+      // Prepara um nome seguro para o arquivo.
       final safeName = campaign.name
           .trim()
           .replaceAll(RegExp(r'[\\/:*?"<>|]'), '_')
@@ -129,13 +128,13 @@ class _CampaignsScreenState extends State<CampaignsScreen> {
       final fileName =
           '${safeName.isEmpty ? 'campanha' : safeName}.json';
 
-      // 4. Converte o JSON em um arquivo compartilhável.
+      // Converte o JSON em um arquivo compartilhável.
       final file = XFile.fromData(
         utf8.encode(jsonContent),
         mimeType: 'application/json',
       );
 
-      // 5. Abre o menu de compartilhamento do aparelho.
+      // Abre o menu de compartilhamento do aparelho.
       await SharePlus.instance.share(
         ShareParams(
           files: [file],
@@ -228,32 +227,12 @@ class _CampaignsScreenState extends State<CampaignsScreen> {
                       '${campaign.createdAt.year}',
                     ),
 
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        IconButton(
-                          icon: const Icon(Icons.admin_panel_settings),
-                          tooltip: 'Administração da campanha',
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => CampaignAdministrationScreen(
-                                  campaignId: campaign.id,
-                                  campaignName: campaign.name,
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.share),
-                          tooltip: 'Exportar campanha',
-                          onPressed: () {
-                            _exportCampaign(campaign);
-                          },
-                        ),
-                      ],
+                    trailing: IconButton(
+                      icon: const Icon(Icons.share),
+                      tooltip: 'Exportar campanha',
+                      onPressed: () {
+                        _exportCampaign(campaign);
+                      },
                     ),
 
                     onTap: () {
