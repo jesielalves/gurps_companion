@@ -50,6 +50,55 @@ class CampaignDatabase {
     });
   }
 
+  // Importa uma campanha e registra o usuário como jogador.
+  Future<void> importCampaign({
+    required Campaign campaign,
+    required Map<String, dynamic> keyBundle,
+  }) async {
+    final db = await database;
+
+    await db.transaction((transaction) async {
+      // 1. Verifica se a campanha já existe neste aparelho.
+      final existingCampaign = await transaction.query(
+        'campaigns',
+        columns: ['id'],
+        where: 'id = ?',
+        whereArgs: [campaign.id],
+        limit: 1,
+      );
+
+      if (existingCampaign.isNotEmpty) {
+        throw StateError(
+          'Esta campanha já está cadastrada neste aparelho.',
+        );
+      }
+
+      // 2. Salva os dados básicos da campanha.
+      await transaction.insert(
+        'campaigns',
+        campaign.toMap(),
+      );
+
+      // 3. Registra o usuário como jogador.
+      await transaction.insert(
+        'campaign_memberships',
+        CampaignMembership(
+          campaignId: campaign.id,
+          role: CampaignRole.player,
+        ).toMap(),
+      );
+
+      // 4. Salva os dados criptográficos.
+      await transaction.insert(
+        'campaign_security',
+        {
+          'campaignId': campaign.id,
+          'keyBundle': jsonEncode(keyBundle),
+        },
+      );
+    });
+  }
+
   // Recupera todas as campanhas.
   Future<List<Campaign>> getCampaigns() async {
     final db = await database;
