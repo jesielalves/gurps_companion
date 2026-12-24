@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:file_picker/file_picker.dart' as file_picker;
 
+import 'campaign_administration_screen.dart';
 import '../data/campaign_database.dart';
 import '../models/campaign.dart';
 import '../services/campaign_export_service.dart';
@@ -227,12 +228,32 @@ class _CampaignsScreenState extends State<CampaignsScreen> {
                       '${campaign.createdAt.year}',
                     ),
 
-                    trailing: IconButton(
-                      icon: const Icon(Icons.share),
-                      tooltip: 'Exportar campanha',
-                      onPressed: () {
-                        _exportCampaign(campaign);
-                      },
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.admin_panel_settings),
+                          tooltip: 'Administração da campanha',
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => CampaignAdministrationScreen(
+                                  campaignId: campaign.id,
+                                  campaignName: campaign.name,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.share),
+                          tooltip: 'Exportar campanha',
+                          onPressed: () {
+                            _exportCampaign(campaign);
+                          },
+                        ),
+                      ],
                     ),
 
                     onTap: () {
