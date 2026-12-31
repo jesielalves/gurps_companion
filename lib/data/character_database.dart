@@ -7,17 +7,14 @@ import '../utils/id_generator.dart';
 import 'gurps_catalog_database.dart';
 
 class CharacterDatabase {
-  static final CharacterDatabase instance =
-      CharacterDatabase._init();
+  static final CharacterDatabase instance = CharacterDatabase._init();
 
   static Database? _database;
 
   CharacterDatabase._init();
 
   Future<Database> get database async {
-    if (_database != null) {
-      return _database!;
-    }
+    if (_database != null) return _database!;
 
     _database = await _initDatabase();
     return _database!;
@@ -35,6 +32,21 @@ class CharacterDatabase {
     );
   }
 
+  static const List<String> selectionTables = [
+    'character_advantages',
+    'character_disadvantages',
+    'character_skills',
+    'character_spells',
+    'character_equipment',
+  ];
+
+  String _validateSelectionTable(String table) {
+    if (!selectionTables.contains(table)) {
+      throw ArgumentError('Tabela de seleção inválida: $table');
+    }
+    return table;
+  }
+
   Future<void> _createCampaignSecurityTable(Database db) async {
     await db.execute('''
       CREATE TABLE campaign_security (
@@ -44,9 +56,7 @@ class CharacterDatabase {
     ''');
   }
 
-  Future<void> _createCharacterSelectionTables(
-    Database db,
-  ) async {
+  Future<void> _createCharacterSelectionTables(Database db) async {
     await db.execute('''
       CREATE TABLE character_advantages (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -138,10 +148,7 @@ class CharacterDatabase {
     ''');
   }
 
-  Future<void> _createDatabase(
-    Database db,
-    int version,
-  ) async {
+  Future<void> _createDatabase(Database db, int version) async {
     await db.execute('''
       CREATE TABLE campaigns (
         id TEXT PRIMARY KEY,
@@ -207,8 +214,7 @@ class CharacterDatabase {
       ''');
 
       await db.execute('''
-        ALTER TABLE characters
-        ADD COLUMN campaignId TEXT
+        ALTER TABLE characters ADD COLUMN campaignId TEXT
       ''');
 
       final campaignId = generateUuid();
@@ -224,10 +230,7 @@ class CharacterDatabase {
         'role': 'master',
       });
 
-      await db.update(
-        'characters',
-        {'campaignId': campaignId},
-      );
+      await db.update('characters', {'campaignId': campaignId});
 
       await db.execute('''
         CREATE INDEX index_characters_campaign
@@ -237,8 +240,7 @@ class CharacterDatabase {
 
     if (oldVersion < 3) {
       await db.execute('''
-        ALTER TABLE characters
-        ADD COLUMN characterId TEXT
+        ALTER TABLE characters ADD COLUMN characterId TEXT
       ''');
 
       final characters = await db.query(
@@ -289,7 +291,6 @@ class CharacterDatabase {
   Future<int> insertCharacter(Character character) async {
     final db = await database;
     final data = character.toMap();
-
     data.remove('id');
 
     return db.insert('characters', data);
@@ -332,20 +333,12 @@ class CharacterDatabase {
       limit: 1,
     );
 
-    if (characters.isEmpty) {
-      return 0;
-    }
+    if (characters.isEmpty) return 0;
 
     final characterId = characters.first['characterId'] as String;
 
     return db.transaction((txn) async {
-      for (final table in [
-        'character_advantages',
-        'character_disadvantages',
-        'character_skills',
-        'character_spells',
-        'character_equipment',
-      ]) {
+      for (final table in selectionTables) {
         await txn.delete(
           table,
           where: 'characterId = ?',
@@ -379,5 +372,88 @@ class CharacterDatabase {
       where: 'id = ?',
       whereArgs: [character.id],
     );
+  }
+
+  // Consulta as escolhas de uma categoria para um personagem.
+  Future<List<Map<String, Object?>>> getCharacterSelections({
+    required String characterId,
+    required String table,
+  }) async {
+    final db = await database;
+    final validTable = _validateSelectionTable(table);
+
+    return db.query(
+      validTable,
+      where: 'characterId = ?',
+      whereArgs: [characterId],
+      orderBy: 'id ASC',
+    );
+  }
+
+  // Substitui todas as escolhas de uma categoria.
+  Future<void> replaceCharacterSelections({
+    required String characterId,
+    required String table,
+    required List<Map<String, Object?>> selections,
+  }) async {
+    final db = await database;
+    final validTable = _validateSelectionTable(table);
+
+    await db.transaction((txn) async {
+      await txn.delete(
+        validTable,
+        where: 'characterId = ?',
+        whereArgs: [characterId],
+      );
+
+      for (final selection in selections) {
+        final data = Map<String, Object?>.from(selection);
+        data.remove('id');
+        data['characterId'] = characterId;
+
+        await txn.insert(validTable, data);
+      }
+    });
+  }
+
+  // Salva as cinco categorias de uma vez.
+  // Se uma delas falhar, nenhuma alteração será confirmada.
+  Future<void> saveAllCharacterSelections({
+    required String characterId,
+    required List<Map<String, Object?>> advantages,
+    required List<Map<String, Object?>> disadvantages,
+    required List<Map<String, Object?>> skills,
+    required List<Map<String, Object?>> spells,
+    required List<Map<String, Object?>> equipment,
+  }) async {
+    final db = await database;
+
+    final selections = <String, List<Map<String, Object?>>>{
+      'character_advantages': advantages,
+      'character_disadvantages': disadvantages,
+      'character_skills': skills,
+      'character_spells': spells,
+      'character_equipment': equipment,
+    };
+
+    await db.transaction((txn) async {
+      for (final entry in selections.entries) {
+        final table = _validateSelectionTable(entry.key);
+
+        await txn.delete(
+          table,
+          where: 'characterId = ?',
+          whereArgs: [characterId],
+        );
+
+        for (final selection in entry.value) {
+          final data = Map<String, Object?>.from(selection);
+          data.remove('id');
+          data['characterId'] = characterId;
+
+          await txn.insert(table, data);
+        }
+      }
+    });
   }
 }
