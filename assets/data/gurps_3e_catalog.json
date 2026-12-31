@@ -1,0 +1,2802 @@
+{
+  "advantages": [
+    {
+      "Vantagem": "Abascanto (Resistência à Magia)",
+      "Custo (Pontos)": "2 pt / nível",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Subtrai o nível do efeito de magias lançadas contra o personagem. Impede que o personagem lance mágicas."
+    },
+    {
+      "Vantagem": "Alfabetização",
+      "Custo (Pontos)": "5 pt / 0 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Permite ler e escrever em idiomas conhecidos. Padrão gratuito em cenários de NT alto."
+    },
+    {
+      "Vantagem": "Aliado (Ally)",
+      "Custo (Pontos)": "5 a 20+ pt",
+      "Tipo": "Social",
+      "Descrição / Efeitos": "NPC leal criado pelo GM que auxilia o personagem durante as aventuras com base em frequência de aparição."
+    },
+    {
+      "Vantagem": "Ambidestria",
+      "Custo (Pontos)": "10 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Elimina a penalidade de -4 por usar a mão não-dominante em combate e tarefas."
+    },
+    {
+      "Vantagem": "Antecedentes Incomuns",
+      "Custo (Pontos)": "10+ pt",
+      "Tipo": "Variável",
+      "Descrição / Efeitos": "Justificativa de regras para características ou histórias fora do padrão da campanha."
+    },
+    {
+      "Vantagem": "Aparência (Atraente)",
+      "Custo (Pontos)": "5 pt",
+      "Tipo": "Física/Social",
+      "Descrição / Efeitos": "+1 em testes de reação de pessoas influenciáveis por estética visual."
+    },
+    {
+      "Vantagem": "Aparência (Boa / Bonita)",
+      "Custo (Pontos)": "15 pt",
+      "Tipo": "Física/Social",
+      "Descrição / Efeitos": "+2 em testes de reação do mesmo sexo, +4 com o sexo oposto."
+    },
+    {
+      "Vantagem": "Aparência (Muito Bonita)",
+      "Custo (Pontos)": "25 pt",
+      "Tipo": "Física/Social",
+      "Descrição / Efeitos": "+3 em testes de reação do mesmo sexo, +6 com o sexo oposto."
+    },
+    {
+      "Vantagem": "Aptidão Mágica (Magery)",
+      "Custo (Pontos)": "15 pt (1º) / 10 pt add.",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Permite aprender mágicas, perceber auras mágicas e reduz tempo de estudo de mágicas."
+    },
+    {
+      "Vantagem": "Audição Aguçada",
+      "Custo (Pontos)": "2 pt / nível",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Concede bônus de +1 por nível em todos os testes de Percepção auditiva."
+    },
+    {
+      "Vantagem": "Bom Senso",
+      "Custo (Pontos)": "10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "O Mestre avisa o jogador quando ele estiver prestes a tomar uma decisão desastrosa."
+    },
+    {
+      "Vantagem": "Carisma",
+      "Custo (Pontos)": "5 pt / nível",
+      "Tipo": "Mental/Social",
+      "Descrição / Efeitos": "Bônus de +1 por nível em todos os testes de reação de seres inteligentes."
+    },
+    {
+      "Vantagem": "Empatia",
+      "Custo (Pontos)": "15 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Sensibilidade intuitiva para detectar emoções, intenções e sinceridade de NPCs."
+    },
+    {
+      "Vantagem": "Hipoalgia (Alta Tolerância à Dor)",
+      "Custo (Pontos)": "10 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Ignora choque por ferimentos; +3 para resistir à tortura e à perda de consciência."
+    },
+    {
+      "Vantagem": "Imunidade a Doenças",
+      "Custo (Pontos)": "10 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Imunidade total a todas as doenças e infecções ordinárias e mágicas."
+    },
+    {
+      "Vantagem": "Imunidade a Venenos",
+      "Custo (Pontos)": "15 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Imunidade completa a toxinas, venenos sintéticos e peçonhas naturais."
+    },
+    {
+      "Vantagem": "Intuição",
+      "Custo (Pontos)": "15 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Permite adivinhar a melhor escolha entre caminhos ou opções sem informações prévias."
+    },
+    {
+      "Vantagem": "Longevidade",
+      "Custo (Pontos)": "5 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Expectativa de vida naturalmente longa; falha em testes de envelhecimento apenas com 17 ou 18."
+    },
+    {
+      "Vantagem": "Memória Fotográfica (Nível 1)",
+      "Custo (Pontos)": "30 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Recordação excelente; pontos investidos em perícias mentais valem o dobro."
+    },
+    {
+      "Vantagem": "Memória Fotográfica (Nível 2)",
+      "Custo (Pontos)": "60 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Memória perfeita; pontos investidos em perícias mentais valem o quádruplo."
+    },
+    {
+      "Vantagem": "Noção do Perigo",
+      "Custo (Pontos)": "15 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "O Mestre faz um teste secreto de Percepção antes de emboscadas ou perigos iminentes."
+    },
+    {
+      "Vantagem": "Olfato/Paladar Apurado",
+      "Custo (Pontos)": "2 pt / nível",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Bônus de +1 por nível em testes de Percepção olfativa ou degustativa."
+    },
+    {
+      "Vantagem": "Patronos (Patron)",
+      "Custo (Pontos)": "10 a 30 pt",
+      "Tipo": "Social",
+      "Descrição / Efeitos": "Organização ou indivíduo poderoso que apoia o personagem com recursos e proteção."
+    },
+    {
+      "Vantagem": "Prontidão (Alertness)",
+      "Custo (Pontos)": "5 pt / nível",
+      "Tipo": "Física/Mental",
+      "Descrição / Efeitos": "Bônus de +1 por nível em todos os testes de Sentidos (Visão, Audição, Olfato/Paladar)."
+    },
+    {
+      "Vantagem": "Reconhecimento Facial",
+      "Custo (Pontos)": "5 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Capacidade inata de nunca esquecer um rosto já visto anteriormente."
+    },
+    {
+      "Vantagem": "Recuperação Alígera",
+      "Custo (Pontos)": "10 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Recupera Pontos de Fadiga e Vitalidade com o dobro da velocidade normal."
+    },
+    {
+      "Vantagem": "Reflexos em Combate",
+      "Custo (Pontos)": "15 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "+1 em Defesas Ativas (Esquiva, Aparar, Bloqueio); +1 em Sacar Rápido; +2 em Verificações de Pânico."
+    },
+    {
+      "Vantagem": "Rijeza (Toughness - Nível 1)",
+      "Custo (Pontos)": "10 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Resistência natural a dano (RD 1 acumulativa com qualquer armadura)."
+    },
+    {
+      "Vantagem": "Rijeza (Toughness - Nível 2)",
+      "Custo (Pontos)": "25 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Resistência natural a dano (RD 2 acumulativa com qualquer armadura)."
+    },
+    {
+      "Vantagem": "Riqueza (Confortável)",
+      "Custo (Pontos)": "10 pt",
+      "Tipo": "Social",
+      "Descrição / Efeitos": "Patrimônio e renda inicial 2 vezes maiores que o padrão."
+    },
+    {
+      "Vantagem": "Riqueza (Rico)",
+      "Custo (Pontos)": "20 pt",
+      "Tipo": "Social",
+      "Descrição / Efeitos": "Patrimônio e renda inicial 5 vezes maiores que o padrão."
+    },
+    {
+      "Vantagem": "Riqueza (Muito Rico)",
+      "Custo (Pontos)": "30 pt",
+      "Tipo": "Social",
+      "Descrição / Efeitos": "Patrimônio e renda inicial 20 vezes maiores que o padrão."
+    },
+    {
+      "Vantagem": "Riqueza (Podre de Rico)",
+      "Custo (Pontos)": "50 pt",
+      "Tipo": "Social",
+      "Descrição / Efeitos": "Patrimônio e renda inicial 100 vezes maiores que o padrão."
+    },
+    {
+      "Vantagem": "Senso de Direção",
+      "Custo (Pontos)": "5 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Sabe o Norte absoluto; refaz trajetos dos últimos 30 dias; +3 em Navegação."
+    },
+    {
+      "Vantagem": "Sorte",
+      "Custo (Pontos)": "15 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Uma vez a cada hora de jogo, pode jogar 3 vezes os dados e escolher o melhor resultado."
+    },
+    {
+      "Vantagem": "Sorte Extraordinária",
+      "Custo (Pontos)": "30 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Uma vez a cada 30 minutos de jogo, pode jogar 3 vezes os dados e escolher o melhor resultado."
+    },
+    {
+      "Vantagem": "Status Social",
+      "Custo (Pontos)": "5 pt / nível",
+      "Tipo": "Social",
+      "Descrição / Efeitos": "Posição elevada na hierarquia da sociedade (+1 de reação por nível)."
+    },
+    {
+      "Vantagem": "Visão Aguçada",
+      "Custo (Pontos)": "2 pt / nível",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Bônus de +1 por nível em testes de Percepção visual e tiro à distância."
+    },
+    {
+      "Vantagem": "Visão Noturna",
+      "Custo (Pontos)": "10 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Permite enxergar na penumbra e escuridão parcial sem sofrer penalidades."
+    },
+    {
+      "Vantagem": "Visão Periférica",
+      "Custo (Pontos)": "15 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Amplia o campo visual para 240°, eliminando pontos cegos e ataques traseiros despercebidos."
+    },
+    {
+      "Vantagem": "Voz Melodiosa",
+      "Custo (Pontos)": "10 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "+2 em perícias de voz (Canto, Diplomacia, Lábia, Trovador) e +2 em reações de ouvintes."
+    }
+  ],
+  "disadvantages": [
+    {
+      "Desvantagem": "Acrofobia (Medo de Altura)",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Testes de Vontade para não entrar em pânico perto de precipícios ou locais altos."
+    },
+    {
+      "Desvantagem": "Agorafobia (Medo de Espaços Abertos)",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Pânico ao encontrar-se em grandes praças ou campos abertos desprotegidos."
+    },
+    {
+      "Desvantagem": "Albinismo",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Sensibilidade extrema à luz solar; -2 em reações e riscos de cegueira/queimadura."
+    },
+    {
+      "Desvantagem": "Aparência (Desagradável)",
+      "Custo (Pontos)": "-5 pt",
+      "Tipo": "Física/Social",
+      "Descrição / Efeitos": "Penalidade de -1 em testes de reação baseados na estética visual."
+    },
+    {
+      "Desvantagem": "Aparência (Feiúra)",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Física/Social",
+      "Descrição / Efeitos": "Penalidade de -2 em testes de reação baseados na estética visual."
+    },
+    {
+      "Desvantagem": "Aparência (Hedionda)",
+      "Custo (Pontos)": "-20 pt",
+      "Tipo": "Física/Social",
+      "Descrição / Efeitos": "Penalidade de -4 em testes de reação por deformidades ou feiúra extrema."
+    },
+    {
+      "Desvantagem": "Azar",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "O Mestre pode fazer o personagem falhar criticamente nos momentos mais inoportunos."
+    },
+    {
+      "Desvantagem": "Claustrofobia (Medo de Espaços Fechados)",
+      "Custo (Pontos)": "-15 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Pânico ao encontrar-se em salas pequenas, túneis ou elevadores."
+    },
+    {
+      "Desvantagem": "Cobiça",
+      "Custo (Pontos)": "-15 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Dificuldade para resistir à tentação de riqueza, dinheiro e tesouros."
+    },
+    {
+      "Desvantagem": "Código de Honra",
+      "Custo (Pontos)": "-5 a -15 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Regras rígidas de conduta (Cavalheiresco, Pirata, Mercenário) que restringem ações."
+    },
+    {
+      "Desvantagem": "Covardia",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Exige teste de Vontade ao enfrentar perigo de morte ou combate violento."
+    },
+    {
+      "Desvantagem": "Dependente",
+      "Custo (Pontos)": "-6 a -16 pt",
+      "Tipo": "Social",
+      "Descrição / Efeitos": "NPC vulnerável (criança, parente) que exige proteção constante do personagem."
+    },
+    {
+      "Desvantagem": "Disopia (Visão Imperfeita / Miopia)",
+      "Custo (Pontos)": "-10 pt / -25 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "-2 em Visão e Combate c/ óculos (-10 pt) ou -6 sem óculos (-25 pt)."
+    },
+    {
+      "Desvantagem": "Duro de Ouvido",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Penalidade de -4 em todos os testes de Percepção auditiva."
+    },
+    {
+      "Desvantagem": "Egoísmo",
+      "Custo (Pontos)": "-5 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Prioriza os próprios interesses e vaidade em detrimento do grupo."
+    },
+    {
+      "Desvantagem": "Excesso de Confiança / Fanfarronice",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Subestima perigos, monstros e inimigos, agindo com imprudência."
+    },
+    {
+      "Desvantagem": "Excesso de Peso",
+      "Custo (Pontos)": "-5 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Peso 30% acima da média; reduz velocidade e aumenta fadiga; +2 em Natação."
+    },
+    {
+      "Desvantagem": "Fanatismo",
+      "Custo (Pontos)": "-15 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Devoção cega a uma causa, religião ou nação acima de qualquer moral."
+    },
+    {
+      "Desvantagem": "Fúria / Ira",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Perde o controle e ataca quando insultado ou ferido gravemente em combate."
+    },
+    {
+      "Desvantagem": "Gagueira",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Dificuldade de fala que impõe -2 em perícias verbais e testes de reação."
+    },
+    {
+      "Desvantagem": "Gigantismo",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Altura 20%+ acima do normal; -2 em reações sociais, +1 em intimidação/alvo fácil."
+    },
+    {
+      "Desvantagem": "Hábitos Detestáveis",
+      "Custo (Pontos)": "-5, -10, -15 pt",
+      "Tipo": "Social",
+      "Descrição / Efeitos": "Comportamentos repulsivos que geram penalidades permanentes de reação."
+    },
+    {
+      "Desvantagem": "Hiperalgia (Baixo Limiar à Dor)",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Dobra os efeitos de choque por ferimento; -4 para resistir à tortura e dor."
+    },
+    {
+      "Desvantagem": "Honestidade",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Obrigado a seguir as leis locais e incapaz de mentir ou roubar voluntariamente."
+    },
+    {
+      "Desvantagem": "Impulsividade",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Age imediatamente sem ponderar riscos, consequências ou planejar."
+    },
+    {
+      "Desvantagem": "Inimigo",
+      "Custo (Pontos)": "-5 a -40 pt",
+      "Tipo": "Social",
+      "Descrição / Efeitos": "NPC ou organização hostil que busca prejudicar ou matar o personagem."
+    },
+    {
+      "Desvantagem": "Inveja",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Ressentimento e ciúmes compulsivo em relação a conquistas alheias."
+    },
+    {
+      "Desvantagem": "Luxúria",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Extrema dificuldade para resistir a atrativos românticos ou sedução."
+    },
+    {
+      "Desvantagem": "Má Reputação",
+      "Custo (Pontos)": "-5 a -15 pt",
+      "Tipo": "Social",
+      "Descrição / Efeitos": "Fama negativa conhecida na região que gera penalidades diretas de reação."
+    },
+    {
+      "Desvantagem": "Mau Humor",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Facilmente irritável; exige teste de IQ para não perder a paciência."
+    },
+    {
+      "Desvantagem": "Pacifismo (Relutância em Matar)",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Ataca apenas em legítima defesa e evita infligir golpes fatais."
+    },
+    {
+      "Desvantagem": "Pacifismo (Total)",
+      "Custo (Pontos)": "-30 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Incapaz de causar qualquer tipo de dano físico a criaturas vivas."
+    },
+    {
+      "Desvantagem": "Paranoia",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Desconfia de todos, acreditando que aliados e estranhos estão conspirando."
+    },
+    {
+      "Desvantagem": "Perneta (Uma Perna)",
+      "Custo (Pontos)": "-25 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Falta de uma perna; exige muletas/prótese; -6 DX em tarefas que exigem pernas."
+    },
+    {
+      "Desvantagem": "Pobreza (Pobre)",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Social",
+      "Descrição / Efeitos": "Patrimônio e renda inicial reduzidos para 1/5 do padrão do cenário."
+    },
+    {
+      "Desvantagem": "Pobreza (Miserável)",
+      "Custo (Pontos)": "-15 pt",
+      "Tipo": "Social",
+      "Descrição / Efeitos": "Patrimônio inicial nulo ou limitado a 1/10 do padrão do cenário."
+    },
+    {
+      "Desvantagem": "Preguiça",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Evita esforços físicos ou trabalhos pesados; reduz rendimento no estudo/trabalho."
+    },
+    {
+      "Desvantagem": "Senso de Dever (Companheiros)",
+      "Custo (Pontos)": "-5 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Coloca a vida dos membros do grupo/amigos à frente da própria segurança."
+    },
+    {
+      "Desvantagem": "Senso de Dever (Nação / Pátria)",
+      "Custo (Pontos)": "-10 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Devoção à proteção e interesses de seu país ou povo."
+    },
+    {
+      "Desvantagem": "Senso de Dever (Toda a Humanidade)",
+      "Custo (Pontos)": "-15 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Recusa-se a deixar qualquer inocente sofrer ou morrer desprotegido."
+    },
+    {
+      "Desvantagem": "Surdez",
+      "Custo (Pontos)": "-30 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Incapaz de ouvir qualquer som; falha automática em testes de Percepção auditiva."
+    },
+    {
+      "Desvantagem": "Teimosia",
+      "Custo (Pontos)": "-5 pt",
+      "Tipo": "Mental",
+      "Descrição / Efeitos": "Recusa-se a mudar de opinião ou seguir ordens de terceiros sem discussão."
+    },
+    {
+      "Desvantagem": "Vício",
+      "Custo (Pontos)": "-5 a -20 pt",
+      "Tipo": "Física/Mental",
+      "Descrição / Efeitos": "Dependência química ou física de substância nociva ou ilegal."
+    },
+    {
+      "Desvantagem": "Zarolho (Um Olho)",
+      "Custo (Pontos)": "-15 pt",
+      "Tipo": "Física",
+      "Descrição / Efeitos": "Perda de um olho; -1 DX em combate próximo e -3 DX com armas de arremesso/disparo."
+    }
+  ],
+  "skills": [
+    {
+      "Perícia": "Acrobacia",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "DX-6",
+      "Descrição / Uso": "Saltos, cambalhotas, esquiva acrobática e manutenção de equilíbrio em superfícies finas."
+    },
+    {
+      "Perícia": "Administração",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Gestão de corporações, feudos, comércios, burocracia e logística de suprimentos."
+    },
+    {
+      "Perícia": "Alquimia/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Muito Difícil",
+      "Pré-definido (Default)": "Nenhum",
+      "Descrição / Uso": "Preparo e identificação de poções, elixires mágicos e compostos transmutacionais."
+    },
+    {
+      "Perícia": "Alpinismo (Escalada)",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "DX-5 ou ST-5",
+      "Descrição / Uso": "Escalar montanhas, muros, edifícios e paredes íngremes de rocha."
+    },
+    {
+      "Perícia": "Anatomia",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Estudo da estrutura corporal humana e animal; bônus em Cirurgia e Medicina."
+    },
+    {
+      "Perícia": "Antropologia",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Estudo de culturas, costumes, rituais e estruturas sociais de povos."
+    },
+    {
+      "Perícia": "Arco",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "DX-6",
+      "Descrição / Uso": "Manejo e disparo preciso de arcos curtos, médios, longos e compostos."
+    },
+    {
+      "Perícia": "Armadilhas/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5 ou DX-5",
+      "Descrição / Uso": "Construção, montagem, camuflagem e desarmamento de armadilhas físicas."
+    },
+    {
+      "Perícia": "Armeiro/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5 ou Machadinha-3",
+      "Descrição / Uso": "Manutenção, reparo, fabricação e modificação de armas de fogo e brancas."
+    },
+    {
+      "Perícia": "Arremesso",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "DX-3",
+      "Descrição / Uso": "Arremesso preciso de objetos, facas, lanças, machados e pedras."
+    },
+    {
+      "Perícia": "Artilharia/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Operação e pontaria de armas pesadas, catapultas, balistas e canhões."
+    },
+    {
+      "Perícia": "Astronomia/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Mapeamento estelar, identificação de corpos celestes e navegação astronômica."
+    },
+    {
+      "Perícia": "Atuação",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5, Dissimulação-2",
+      "Descrição / Uso": "Performance dramática, disfarce comportamental e fingimento de emoções."
+    },
+    {
+      "Perícia": "Bastão",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Fácil",
+      "Pré-definido (Default)": "DX-5 ou Lança-2",
+      "Descrição / Uso": "Combate ofensivo e defensivo com bastões e cajados; aparar igual a 2/3 do NH."
+    },
+    {
+      "Perícia": "Besta",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Fácil",
+      "Pré-definido (Default)": "DX-4",
+      "Descrição / Uso": "Armar, engatilhar e disparar bestas manuais, pesadas e mecânicas."
+    },
+    {
+      "Perícia": "Boemia (Carousal)",
+      "Tipo / Atributo": "Física / HT",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "HT-5",
+      "Descrição / Uso": "Resistência a consumo de álcool e habilidades sociais em festas e tavernas."
+    },
+    {
+      "Perícia": "Botânica/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Identificação de plantas, ervas medicinais, vegetais comestíveis e venenos vegetais."
+    },
+    {
+      "Perícia": "Briga",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Fácil",
+      "Pré-definido (Default)": "DX-4",
+      "Descrição / Uso": "Combate desarmado não-técnico (soco, chute, cabeçada); bônus de dano em níveis altos."
+    },
+    {
+      "Perícia": "Camuflagem",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Fácil",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Ocultar pessoas, veículos e posições utilizando cobertura natural e tinta."
+    },
+    {
+      "Perícia": "Canto",
+      "Tipo / Atributo": "Física / HT",
+      "Dificuldade": "Fácil",
+      "Pré-definido (Default)": "HT-4",
+      "Descrição / Uso": "Execução vocal agradável; bônus de +2 com a vantagem Voz Melodiosa."
+    },
+    {
+      "Perícia": "Caratê",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "DX-6",
+      "Descrição / Uso": "Arte marcial striking desarmada; adiciona +1/5 do NH como dano em socos e chutes."
+    },
+    {
+      "Perícia": "Carpinteiro",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Fácil",
+      "Pré-definido (Default)": "IQ-4",
+      "Descrição / Uso": "Trabalhos em madeira, construção de abrigos, móveis e estruturas de suporte."
+    },
+    {
+      "Perícia": "Cavalgar / Equitação",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "DX-5 ou IQ-5",
+      "Descrição / Uso": "Condução, salto e combate montado em cavalos, camelos e criaturas."
+    },
+    {
+      "Perícia": "Cirurgia/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Muito Difícil",
+      "Pré-definido (Default)": "IQ-7",
+      "Descrição / Uso": "Procedimentos invasivos para tratar ferimentos graves, amputações e salvar vidas."
+    },
+    {
+      "Perícia": "Comércio",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Avaliação de mercadorias, negociação de preços e detecção de golpes comerciais."
+    },
+    {
+      "Perícia": "Condução/NT",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "DX-5 ou IQ-5",
+      "Descrição / Uso": "Pilotagem de veículos terrestres (carros, caminhões, tanques, carroças)."
+    },
+    {
+      "Perícia": "Criptografia/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Criação e decodificação de códigos secretos, mensagens cifradas e encriptação."
+    },
+    {
+      "Perícia": "Culinária",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Fácil",
+      "Pré-definido (Default)": "IQ-4",
+      "Descrição / Uso": "Preparo de refeições saborosas e conservação de mantimentos de viagem."
+    },
+    {
+      "Perícia": "Dança",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "DX-5",
+      "Descrição / Uso": "Execução de danças sociais, rituais e de corte com graciosidade."
+    },
+    {
+      "Perícia": "Demolição/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Manuseio seguro, posicionamento e detonação de explosivos convencionais."
+    },
+    {
+      "Perícia": "Desarmar Armadilhas/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Identificação e neutralização de mecanismos de disparadores e armadilhas."
+    },
+    {
+      "Perícia": "Detecção de Mentiras",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Percepção de linguagem corporal e hesitação vocal para identificar mentiras."
+    },
+    {
+      "Perícia": "Diplomacia",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Negociação formal, mediação de conflitos e manutenção da paz entre partes."
+    },
+    {
+      "Perícia": "Dissimulação",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Disfarce físico, alteração de feições e ocultação da verdadeira identidade."
+    },
+    {
+      "Perícia": "Engenharia/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Muito Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Projeto e construção de estruturas, máquinas, fortificações e pontes."
+    },
+    {
+      "Perícia": "Escudo",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "DX-4",
+      "Descrição / Uso": "Uso defensivo (bloqueio de ataques e projéteis) e ataques de pancada com escudo."
+    },
+    {
+      "Perícia": "Escultura",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "DX-5",
+      "Descrição / Uso": "Modelagem e entalhe em pedra, madeira, argila ou metal."
+    },
+    {
+      "Perícia": "Esgrima",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "DX-5",
+      "Descrição / Uso": "Manejo de florete, sabre leve e rapieira; bônus em esquiva e recuo."
+    },
+    {
+      "Perícia": "Espada Curta",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "DX-5, Espada Larga-2",
+      "Descrição / Uso": "Combate com espadas de uma mão curtas (gládios, terçados, adagões)."
+    },
+    {
+      "Perícia": "Espadas de Duas Mãos",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "DX-5, Espada Larga-2",
+      "Descrição / Uso": "Manejo de espadas grandes (montantes, espadões, claymores) de duas mãos."
+    },
+    {
+      "Perícia": "Espadas de Lâmina Larga",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "DX-5, Espada Curta-2",
+      "Descrição / Uso": "Manejo de espadas médias de uma mão (espada de cavaleiro, sabres)."
+    },
+    {
+      "Perícia": "Estratégia",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Planejamento militar de campanhas de grande escala e movimentação de exércitos."
+    },
+    {
+      "Perícia": "Etiqueta (Trato Social)",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Fácil",
+      "Pré-definido (Default)": "IQ-4",
+      "Descrição / Uso": "Conhecimento de boas maneiras, protocolos de nobreza e hábitos da elite."
+    },
+    {
+      "Perícia": "Faca",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Fácil",
+      "Pré-definido (Default)": "DX-4",
+      "Descrição / Uso": "Manejo de adagas, punhais e facas em combate de perto ou arremesso."
+    },
+    {
+      "Perícia": "Ferreiro/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Forjamento e reparo de metais, ferragens, ferraduras e armaduras de ferro."
+    },
+    {
+      "Perícia": "Filosofia",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Estudo da lógica, ética, metafísica e correntes de pensamento filosófico."
+    },
+    {
+      "Perícia": "Física/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Muito Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Compreensão das leis da matéria, energia, gravidade e mecânica quântica."
+    },
+    {
+      "Perícia": "Furtividade",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5 ou DX-5",
+      "Descrição / Uso": "Mover-se em silêncio e esconder-se nas sombras sem ser detectado."
+    },
+    {
+      "Perícia": "Geologia/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Estudo de rochas, formações subterrâneas, cavernas e minerais."
+    },
+    {
+      "Perícia": "História",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Conhecimento sobre acontecimentos passados, dinastias, guerras e eras."
+    },
+    {
+      "Perícia": "Interrogatório",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Extração de informações de prisioneiros via pressão psicológica ou força."
+    },
+    {
+      "Perícia": "Intimidação",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Coação de alvos através de ameaças físicas, verbais ou postura assustadora."
+    },
+    {
+      "Perícia": "Jogos",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Conhecimento e habilidade em jogos de azar, cartas, xadrez e apostas."
+    },
+    {
+      "Perícia": "Judô",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "DX-6",
+      "Descrição / Uso": "Arte marcial de agarramento, projeções, arremessos de oponentes e esquiva."
+    },
+    {
+      "Perícia": "Jurisprudência (Direito)",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Conhecimento do código de leis, julgamentos e procedimentos tribunais."
+    },
+    {
+      "Perícia": "Lábia",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Persuasão rápida, mentira convincente e desculpas improvisadas."
+    },
+    {
+      "Perícia": "Lança",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "DX-5 ou Bastão-2",
+      "Descrição / Uso": "Manejo de lanças de uma ou duas mãos para estocadas e arremessos."
+    },
+    {
+      "Perícia": "Liderança",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Inspirar tropas e aliados, mantendo o moral em combate e momentos de crise."
+    },
+    {
+      "Perícia": "Lingüística",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Muito Difícil",
+      "Pré-definido (Default)": "Nenhum",
+      "Descrição / Uso": "Facilidade para aprender novos idiomas e identificar famílias linguísticas."
+    },
+    {
+      "Perícia": "Luta Livre (Wrestling)",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "DX-5",
+      "Descrição / Uso": "Combate desarmado focado em imobilização, chaves e controle no chão."
+    },
+    {
+      "Perícia": "Machado/Maça",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "DX-5",
+      "Descrição / Uso": "Manejo de machados de uma mão, maças, manguais e martelos de combate."
+    },
+    {
+      "Perícia": "Manha (Streetwise)",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Conhecimento do submundo urbano, contatos com criminosos e locais escusos."
+    },
+    {
+      "Perícia": "Maquinaria/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Operação, manutenção e reparo de engenhos mecânicos e motores."
+    },
+    {
+      "Perícia": "Matemática",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Cálculos avançados, álgebra, geometria e estatística."
+    },
+    {
+      "Perícia": "Medicina/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Diagnóstico, tratamento de doenças de longo prazo e prescrição médica."
+    },
+    {
+      "Perícia": "Metalurgia/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Análise de ligas metálicas, refino de minérios e propriedades dos metais."
+    },
+    {
+      "Perícia": "Meteorologia/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Previsão do tempo, identificação de frentes frias e tempestades."
+    },
+    {
+      "Perícia": "Natação",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Fácil",
+      "Pré-definido (Default)": "ST-5 ou DX-4",
+      "Descrição / Uso": "Movimentação em água, travessias fluviais e manutenção de flutuação."
+    },
+    {
+      "Perícia": "Navegação/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Orientação geográfica em terra, mar ou ar por instrumentos ou estrelas."
+    },
+    {
+      "Perícia": "Ocultismo",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Conhecimento sobre tradições esotéricas, lendas, monstros e costumes mágicos."
+    },
+    {
+      "Perícia": "Operação de Computadores/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Fácil",
+      "Pré-definido (Default)": "IQ-4",
+      "Descrição / Uso": "Uso de sistemas operacionais, software comercial e entrada de dados."
+    },
+    {
+      "Perícia": "Oratória",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Discursos públicos cativantes para grandes platéias ou multidões."
+    },
+    {
+      "Perícia": "Pesquisa",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Busca eficiente de dados e documentos em bibliotecas, arquivos e bancos de dados."
+    },
+    {
+      "Perícia": "Pilotagem/NT",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "DX-6",
+      "Descrição / Uso": "Condução de aeronaves, naves espaciais ou embarcações de grande porte."
+    },
+    {
+      "Perícia": "Prestidigitação",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "DX-5",
+      "Descrição / Uso": "Truques com as mãos, batedor de carteiras e ocultação de pequenos objetos."
+    },
+    {
+      "Perícia": "Primeiros Socorros/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Fácil",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Estancamento de sangramentos, curativos de emergência e tratamento de choque."
+    },
+    {
+      "Perícia": "Rastreamento",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Seguir pegadas e sinais deixados por pessoas ou animais na natureza."
+    },
+    {
+      "Perícia": "Sacar Rápido",
+      "Tipo / Atributo": "Física / DX",
+      "Dificuldade": "Fácil",
+      "Pré-definido (Default)": "DX-4",
+      "Descrição / Uso": "Sacar pistolas, espadas ou flechas sem gastar o turno normal de preparação."
+    },
+    {
+      "Perícia": "Sedução",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Atração interpessoal calculada para obter favores ou cooperação romântica."
+    },
+    {
+      "Perícia": "Sex-Appeal",
+      "Tipo / Atributo": "Física / HT",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "HT-6",
+      "Descrição / Uso": "Uso de apelo físico e charme sensual para influenciar reações humanas."
+    },
+    {
+      "Perícia": "Sobrevivência",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Capacidade de obter comida, água e abrigo em biomas específicos (Deserto, Floresta)."
+    },
+    {
+      "Perícia": "Tática",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Comando de combate em pequena escala e antecipação de manobras inimigas."
+    },
+    {
+      "Perícia": "Teologia",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Estudo das doutrinas religiosas, escrituras sagradas e dogmas fé."
+    },
+    {
+      "Perícia": "Trovador",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Recitação de lendas, poesias e histórias para entretenimento público."
+    },
+    {
+      "Perícia": "Venenos/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Preparo, extração e aplicação de substâncias tóxicas e antídotos."
+    },
+    {
+      "Perícia": "Veterinária/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Média",
+      "Pré-definido (Default)": "IQ-5",
+      "Descrição / Uso": "Diagnóstico e tratamento médico de animais domésticos ou selvagens."
+    },
+    {
+      "Perícia": "Zoologia/NT",
+      "Tipo / Atributo": "Mental / IQ",
+      "Dificuldade": "Difícil",
+      "Pré-definido (Default)": "IQ-6",
+      "Descrição / Uso": "Estudo de animais, espécies selvagens, habitats e comportamentos da fauna."
+    }
+  ],
+  "spells": [
+    {
+      "Nome da Mágica": "Acalmar Animais",
+      "Classe": "Comum",
+      "Escola / Colégio": "Animais",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Perm.",
+      "Custo de Energia": "1 a 3",
+      "Pré-requisitos": "Empatia c/ Animais ou Persuasão",
+      "Descrição / Efeitos": "Acalma um animal reduzindo agressividade."
+    },
+    {
+      "Nome da Mágica": "Atear Fogo",
+      "Classe": "Comum",
+      "Escola / Colégio": "Fogo",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "1 a 4",
+      "Pré-requisitos": "Nenhum",
+      "Descrição / Efeitos": "Acende objetos inflamáveis (fósforos, tecidos, madeira)."
+    },
+    {
+      "Nome da Mágica": "Bola de Fogo",
+      "Classe": "Projétil",
+      "Escola / Colégio": "Fogo",
+      "Tempo de Operação": "1 a 3 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "1 a 3",
+      "Pré-requisitos": "Aptidão Mágica, Criar Fogo, Moldar Fogo",
+      "Descrição / Efeitos": "Dispara bola de chamas que causa 1D de dano por ponto gasto."
+    },
+    {
+      "Nome da Mágica": "Bola de Fogo Explosiva",
+      "Classe": "Projétil",
+      "Escola / Colégio": "Fogo",
+      "Tempo de Operação": "1 a 3 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "Varia",
+      "Pré-requisitos": "Bola de Fogo",
+      "Descrição / Efeitos": "Provoca dano em área (1D por 2 pontos de energia)."
+    },
+    {
+      "Nome da Mágica": "Criar Ar",
+      "Classe": "Área",
+      "Escola / Colégio": "Ar",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "1 / hex",
+      "Pré-requisitos": "Purificação do Ar",
+      "Descrição / Efeitos": "Cria ar puro e respirável em uma área."
+    },
+    {
+      "Nome da Mágica": "Criar Fogo",
+      "Classe": "Área",
+      "Escola / Colégio": "Fogo",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "2 / 1 manter",
+      "Pré-requisitos": "Atear Fogo",
+      "Descrição / Efeitos": "Cria chamas reais em uma área sem precisar de combustível."
+    },
+    {
+      "Nome da Mágica": "Criar Terra",
+      "Classe": "Comum",
+      "Escola / Colégio": "Terra",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Permanente",
+      "Custo de Energia": "4 (2 solidificar)",
+      "Pré-requisitos": "Terra em Pedra",
+      "Descrição / Efeitos": "Cria terra sólida e fértil em contato com o solo."
+    },
+    {
+      "Nome da Mágica": "Criar Água",
+      "Classe": "Comum",
+      "Escola / Colégio": "Água",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Permanente",
+      "Custo de Energia": "1 por 2L",
+      "Pré-requisitos": "Purificação de Água",
+      "Descrição / Efeitos": "Cria água pura do nada em recipiente ou forma suspensa."
+    },
+    {
+      "Nome da Mágica": "Cura de Ferimentos",
+      "Classe": "Comum",
+      "Escola / Colégio": "Cura",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "1 a 6",
+      "Pré-requisitos": "Remendar",
+      "Descrição / Efeitos": "Restaura 1 PV por ponto de energia gasto no alvo."
+    },
+    {
+      "Nome da Mágica": "Cura Profunda",
+      "Classe": "Comum",
+      "Escola / Colégio": "Cura",
+      "Tempo de Operação": "1 min",
+      "Duração": "Permanente",
+      "Custo de Energia": "1 a 4",
+      "Pré-requisitos": "Aptidão Mágica, Cura Superficial",
+      "Descrição / Efeitos": "Restitui até 8 PVs ao objetivo."
+    },
+    {
+      "Nome da Mágica": "Cura Superficial",
+      "Classe": "Comum",
+      "Escola / Colégio": "Cura",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Permanente",
+      "Custo de Energia": "1 a 3",
+      "Pré-requisitos": "Dar Vitalidade",
+      "Descrição / Efeitos": "Restitui até 3 PVs ao objetivo."
+    },
+    {
+      "Nome da Mágica": "Curar Doenças",
+      "Classe": "Comum",
+      "Escola / Colégio": "Cura",
+      "Tempo de Operação": "10 min",
+      "Duração": "Permanente",
+      "Custo de Energia": "4",
+      "Pré-requisitos": "Esterilizar e Cura Profunda",
+      "Descrição / Efeitos": "Elimina do corpo do objetivo todas as doenças e germes."
+    },
+    {
+      "Nome da Mágica": "Detecção de Magia",
+      "Classe": "Informação",
+      "Escola / Colégio": "Reconhecimento / Meta",
+      "Tempo de Operação": "5 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "2",
+      "Pré-requisitos": "Aptidão Mágica",
+      "Descrição / Efeitos": "Determina se um objeto, ser ou área possui encanto mágico."
+    },
+    {
+      "Nome da Mágica": "Escudo",
+      "Classe": "Comum",
+      "Escola / Colégio": "Proteção",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "1 a 3 (metade manter)",
+      "Pré-requisitos": "Nenhum",
+      "Descrição / Efeitos": "Concede Bônus de Esquiva e Defesa Passiva (+1 a +3) ao alvo."
+    },
+    {
+      "Nome da Mágica": "Escudo Anti-mágicas",
+      "Classe": "Área",
+      "Escola / Colégio": "Meta",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "3 / 2 manter",
+      "Pré-requisitos": "AM 2, Resguardar, Resistência a Magia",
+      "Descrição / Efeitos": "Bloqueia a passagem de feitiços para a área protegida."
+    },
+    {
+      "Nome da Mágica": "Escudo Anti-projéteis",
+      "Classe": "Comum",
+      "Escola / Colégio": "Proteção",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "5 / 2 manter",
+      "Pré-requisitos": "Aporte ou Escudo",
+      "Descrição / Efeitos": "Protege o alvo desviando projéteis e disparos."
+    },
+    {
+      "Nome da Mágica": "Esfera de Gelo",
+      "Classe": "Projétil",
+      "Escola / Colégio": "Água",
+      "Tempo de Operação": "1 a 3 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "1 a 3",
+      "Pré-requisitos": "Moldar Água",
+      "Descrição / Efeitos": "Dispara projétil de gelo que causa 1D de dano por energia."
+    },
+    {
+      "Nome da Mágica": "Furtividade Mágica",
+      "Classe": "Comum",
+      "Escola / Colégio": "Som",
+      "Tempo de Operação": "4 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "3 / 2 manter",
+      "Pré-requisitos": "Quietude",
+      "Descrição / Efeitos": "Abafa totalmente os sons produzidos pelos movimentos do alvo."
+    },
+    {
+      "Nome da Mágica": "Ilusão Simples",
+      "Classe": "Área",
+      "Escola / Colégio": "Ilusão",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "3 / 1 manter",
+      "Pré-requisitos": "Som / Imagem Simples",
+      "Descrição / Efeitos": "Cria uma ilusão visual ou auditiva estática sem substância."
+    },
+    {
+      "Nome da Mágica": "Ilusão Complexa",
+      "Classe": "Área",
+      "Escola / Colégio": "Ilusão",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "2 / 1 manter",
+      "Pré-requisitos": "Fogo Fantasmagórico ou Ilusão Simples",
+      "Descrição / Efeitos": "Ilusão em movimento que afeta visão e som."
+    },
+    {
+      "Nome da Mágica": "Ilusão Perfeita",
+      "Classe": "Área",
+      "Escola / Colégio": "Ilusão",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "3 / metade manter",
+      "Pré-requisitos": "Aptidão Mágica, Ilusão Complexa",
+      "Descrição / Efeitos": "Ilusão completa que afeta todos os sentidos."
+    },
+    {
+      "Nome da Mágica": "Invisibilidade",
+      "Classe": "Comum",
+      "Escola / Colégio": "Luz & Trevas",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "5 / 3 manter",
+      "Pré-requisitos": "6 mágicas de Luz inc. Penumbra",
+      "Descrição / Efeitos": "Torna o alvo totalmente invisível à visão normal."
+    },
+    {
+      "Nome da Mágica": "Lança de Gelo",
+      "Classe": "Projétil",
+      "Escola / Colégio": "Água",
+      "Tempo de Operação": "1 a 3 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "1 a 3",
+      "Pré-requisitos": "Criar Água, Frio",
+      "Descrição / Efeitos": "Arremessa um projétil de gelo perfurante (1D por ponto gasto)."
+    },
+    {
+      "Nome da Mágica": "Leitura da Mente",
+      "Classe": "Comum / R-IQ",
+      "Escola / Colégio": "Comunicação / Mente",
+      "Tempo de Operação": "10 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "4 / 2 manter",
+      "Pré-requisitos": "Percepção da Veracidade",
+      "Descrição / Efeitos": "Lê pensamentos superficiais e conscientes do alvo."
+    },
+    {
+      "Nome da Mágica": "Levitação",
+      "Classe": "Comum / R-IQ",
+      "Escola / Colégio": "Movimento",
+      "Tempo de Operação": "2 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "1 por 40kg / metade",
+      "Pré-requisitos": "Aporte",
+      "Descrição / Efeitos": "Permite erguer e mover objetos ou pessoas no ar."
+    },
+    {
+      "Nome da Mágica": "Luz",
+      "Classe": "Comum",
+      "Escola / Colégio": "Luz & Trevas",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "1 / 1 manter",
+      "Pré-requisitos": "Nenhum",
+      "Descrição / Efeitos": "Cria uma pequena fonte de luz flutuante similar à chama de uma vela."
+    },
+    {
+      "Nome da Mágica": "Luz Constante",
+      "Classe": "Comum",
+      "Escola / Colégio": "Luz & Trevas",
+      "Tempo de Operação": "2 seg",
+      "Duração": "Permanente",
+      "Custo de Energia": "4",
+      "Pré-requisitos": "Luz",
+      "Descrição / Efeitos": "Faz um objeto pequeno brilhar permanentemente como uma tocha."
+    },
+    {
+      "Nome da Mágica": "Moldar Fogo",
+      "Classe": "Área",
+      "Escola / Colégio": "Fogo",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "2 / 1 manter",
+      "Pré-requisitos": "Atear Fogo",
+      "Descrição / Efeitos": "Altera a forma, intensidade e movimento de chamas existentes."
+    },
+    {
+      "Nome da Mágica": "Moldar Terra",
+      "Classe": "Comum",
+      "Escola / Colégio": "Terra",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Permanente",
+      "Custo de Energia": "2 / 1 manter",
+      "Pré-requisitos": "Criar Terra",
+      "Descrição / Efeitos": "Move e molda solo ou terra macia dando formatos variados."
+    },
+    {
+      "Nome da Mágica": "Moldar Água",
+      "Classe": "Comum",
+      "Escola / Colégio": "Água",
+      "Tempo de Operação": "2 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "1 por 80L / 1 manter",
+      "Pré-requisitos": "Criar Água",
+      "Descrição / Efeitos": "Esculpe e movimenta massas de água ou gelo."
+    },
+    {
+      "Nome da Mágica": "Moldar Ar",
+      "Classe": "Comum",
+      "Escola / Colégio": "Ar",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "1 a 4",
+      "Pré-requisitos": "Purificação do Ar",
+      "Descrição / Efeitos": "Cria rajadas e brisas de ar sob comando."
+    },
+    {
+      "Nome da Mágica": "Olhar Ofuscante",
+      "Classe": "Comum",
+      "Escola / Colégio": "Luz & Trevas",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "2 / 1 manter",
+      "Pré-requisitos": "Luz",
+      "Descrição / Efeitos": "Emite um clarão que cega temporariamente o alvo."
+    },
+    {
+      "Nome da Mágica": "Paralisia",
+      "Classe": "Comum / R-HT",
+      "Escola / Colégio": "Corpo",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "3",
+      "Pré-requisitos": "AM, 5 mág. Controle do Corpo",
+      "Descrição / Efeitos": "Incapacita um membro ou o corpo inteiro do alvo temporariamente."
+    },
+    {
+      "Nome da Mágica": "Purificação do Ar",
+      "Classe": "Área",
+      "Escola / Colégio": "Ar",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "1 / hex",
+      "Pré-requisitos": "Nenhum",
+      "Descrição / Efeitos": "Remove toxinas, fumaça, gases venenosos e impurezas do ar."
+    },
+    {
+      "Nome da Mágica": "Purificação de Água",
+      "Classe": "Especial",
+      "Escola / Colégio": "Água",
+      "Tempo de Operação": "Varia",
+      "Duração": "Permanente",
+      "Custo de Energia": "1 por 4L",
+      "Pré-requisitos": "Localizar Água",
+      "Descrição / Efeitos": "Remove todas as impurezas da água ao derramá-la."
+    },
+    {
+      "Nome da Mágica": "Recuperação de Força",
+      "Classe": "Especial",
+      "Escola / Colégio": "Cura",
+      "Tempo de Operação": "Especial",
+      "Duração": "Especial",
+      "Custo de Energia": "1 / 2 horas",
+      "Pré-requisitos": "Aptidão Mágica, Dar Força",
+      "Descrição / Efeitos": "Acelera a recuperação natural de Pontos de Fadiga/Energia."
+    },
+    {
+      "Nome da Mágica": "Regeneração",
+      "Classe": "Comum",
+      "Escola / Colégio": "Cura",
+      "Tempo de Operação": "Especial",
+      "Duração": "Permanente",
+      "Custo de Energia": "20",
+      "Pré-requisitos": "AM 2, Restauração",
+      "Descrição / Efeitos": "Permite que o objetivo regenere um membro ou órgão perdido."
+    },
+    {
+      "Nome da Mágica": "Relâmpago",
+      "Classe": "Projétil",
+      "Escola / Colégio": "Ar",
+      "Tempo de Operação": "1 a 3 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "1 a 3",
+      "Pré-requisitos": "No mínimo 6 mágicas de Ar",
+      "Descrição / Efeitos": "Dispara um raio metálico/elétrico que ignora RD de metal.\nDispara um raio de energia destrutivo contra o alvo."
+    },
+    {
+      "Nome da Mágica": "Ressurreição",
+      "Classe": "Comum",
+      "Escola / Colégio": "Cura",
+      "Tempo de Operação": "2 horas",
+      "Duração": "Permanente",
+      "Custo de Energia": "300",
+      "Pré-requisitos": "Regeneração Instantânea, Convocar Espíritos",
+      "Descrição / Efeitos": "Traz o objetivo de volta à vida se a morte foi recente."
+    },
+    {
+      "Nome da Mágica": "Sono",
+      "Classe": "Comum / R-HT",
+      "Escola / Colégio": "Mente",
+      "Tempo de Operação": "3 seg",
+      "Duração": "1 hora",
+      "Custo de Energia": "4",
+      "Pré-requisitos": "Torpor",
+      "Descrição / Efeitos": "Faz o alvo adormecer profundamente se falhar no teste de HT."
+    },
+    {
+      "Nome da Mágica": "Telepatia",
+      "Classe": "Comum",
+      "Escola / Colégio": "Comunicação",
+      "Tempo de Operação": "4 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "4 / 4 manter",
+      "Pré-requisitos": "Transmissão de Pensamentos",
+      "Descrição / Efeitos": "Permite comunicação mental bidirecional a distância."
+    },
+    {
+      "Nome da Mágica": "Teleporte",
+      "Classe": "Especial / R-IQ+1",
+      "Escola / Colégio": "Movimento",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "Varia (mín 5)",
+      "Pré-requisitos": "AM 3, Teleporte Relativo",
+      "Descrição / Efeitos": "Transporta o operador instantaneamente para um local conhecido."
+    },
+    {
+      "Nome da Mágica": "Trevas",
+      "Classe": "Área",
+      "Escola / Colégio": "Luz & Trevas",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "2 / 1 manter",
+      "Pré-requisitos": "Luz Constante",
+      "Descrição / Efeitos": "Cria uma zona de escuridão impenetrável à visão normal."
+    },
+    {
+      "Nome da Mágica": "Visão Noturna",
+      "Classe": "Comum",
+      "Escola / Colégio": "Luz & Trevas",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "2 / 1 manter",
+      "Pré-requisitos": "Visão Aguçada ou 5 mág. Luz",
+      "Descrição / Efeitos": "Permite ao alvo enxergar na penumbra como se estivesse de dia."
+    },
+    {
+      "Nome da Mágica": "Vôo",
+      "Classe": "Comum",
+      "Escola / Colégio": "Movimento",
+      "Tempo de Operação": "2 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "5 / 3 manter",
+      "Pré-requisitos": "AM 2, Levitação",
+      "Descrição / Efeitos": "Permite ao alvo voar livremente pelo ar a velocidade normal."
+    },
+    {
+      "Nome da Mágica": "Zumbi",
+      "Classe": "Comum",
+      "Escola / Colégio": "Necromancia",
+      "Tempo de Operação": "1 min",
+      "Duração": "Permanente",
+      "Custo de Energia": "8",
+      "Pré-requisitos": "Convocação de Espíritos, Dar HT",
+      "Descrição / Efeitos": "Reanima um cadáver humano ou animal como um morto-vivo leal."
+    },
+    {
+      "Nome da Mágica": "Envenenar Alimentos",
+      "Classe": "Comum",
+      "Escola / Colégio": "Alimentos",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Permanente",
+      "Custo de Energia": "3 por refeição",
+      "Pré-requisitos": "Purificação de Alimentos, Deteriorar",
+      "Descrição / Efeitos": "Transforma alimento normal em veneno tóxico."
+    },
+    {
+      "Nome da Mágica": "Esconder Pensamentos",
+      "Classe": "Comum",
+      "Escola / Colégio": "Mente",
+      "Tempo de Operação": "1 seg",
+      "Duração": "10 min",
+      "Custo de Energia": "3 / 1 manter",
+      "Pré-requisitos": "Percepção da Veracidade",
+      "Descrição / Efeitos": "Protege a mente contra leitura telepática."
+    },
+    {
+      "Nome da Mágica": "Escravizar",
+      "Classe": "Comum / R-IQ",
+      "Escola / Colégio": "Mente",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Permanente",
+      "Custo de Energia": "30",
+      "Pré-requisitos": "Subjugar, Telepatia",
+      "Descrição / Efeitos": "Submete a vontade do alvo de forma permanente ao operador."
+    },
+    {
+      "Nome da Mágica": "Espantar Zumbi",
+      "Classe": "Área",
+      "Escola / Colégio": "Necromancia",
+      "Tempo de Operação": "2 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "1 / hex",
+      "Pré-requisitos": "Zumbi",
+      "Descrição / Efeitos": "Repele ou destrói criaturas reanimadas por necromancia."
+    },
+    {
+      "Nome da Mágica": "Espasmo",
+      "Classe": "Comum / R-HT",
+      "Escola / Colégio": "Corpo",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Um momento",
+      "Custo de Energia": "2",
+      "Pré-requisitos": "Coceira",
+      "Descrição / Efeitos": "Causa contração muscular involuntária no alvo."
+    },
+    {
+      "Nome da Mágica": "Espírito de Caveira",
+      "Classe": "Comum",
+      "Escola / Colégio": "Necromancia",
+      "Tempo de Operação": "1 seg",
+      "Duração": "24 h",
+      "Custo de Energia": "20",
+      "Pré-requisitos": "4 mágicas Necromânticas",
+      "Descrição / Efeitos": "Invoca um crânio flutuante chamejante como sentinela."
+    },
+    {
+      "Nome da Mágica": "Esquecer",
+      "Classe": "Comum / R-IQ",
+      "Escola / Colégio": "Mente",
+      "Tempo de Operação": "Varia",
+      "Duração": "1 h",
+      "Custo de Energia": "3 / hex",
+      "Pré-requisitos": "Deteriorar ou Controle de Insetos",
+      "Descrição / Efeitos": "Faz o alvo esquecer eventos recentes ou específicos."
+    },
+    {
+      "Nome da Mágica": "Estorvar",
+      "Classe": "Comum",
+      "Escola / Colégio": "Corpo",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "1 a 4",
+      "Pré-requisitos": "Apressar ou Inabilidade",
+      "Descrição / Efeitos": "Reduz o Deslocamento e a Esquiva do alvo."
+    },
+    {
+      "Nome da Mágica": "Estrago",
+      "Classe": "Comum",
+      "Escola / Colégio": "Quebr-Cons",
+      "Tempo de Operação": "5 seg/0.5kg",
+      "Duração": "Permanente",
+      "Custo de Energia": "2 por 0.5kg",
+      "Pré-requisitos": "AM, Enfraquecer, Deteriorar",
+      "Descrição / Efeitos": "Danifica estruturalmente ferramentas ou armas mecânicas."
+    },
+    {
+      "Nome da Mágica": "Estrondo",
+      "Classe": "Comum",
+      "Escola / Colégio": "Som",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "2",
+      "Pré-requisitos": "Som",
+      "Descrição / Efeitos": "Gera um estampido ensurdecedor que atordoa os presentes."
+    },
+    {
+      "Nome da Mágica": "Estupidez",
+      "Classe": "Comum",
+      "Escola / Colégio": "Mente",
+      "Tempo de Operação": "5 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "8 / 4 manter",
+      "Pré-requisitos": "AM 2, Amnésia",
+      "Descrição / Efeitos": "Reduz temporariamente o IQ do alvo."
+    },
+    {
+      "Nome da Mágica": "Exorcismo",
+      "Classe": "Comum / R-mágica",
+      "Escola / Colégio": "Comunicação",
+      "Tempo de Operação": "10 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "10",
+      "Pré-requisitos": "Passageiro da Alma ou Possessão",
+      "Descrição / Efeitos": "Expulsa espíritos, demônios ou entidades que possuam um corpo."
+    },
+    {
+      "Nome da Mágica": "Faca Alada",
+      "Classe": "Projétil",
+      "Escola / Colégio": "Movimento",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "1 por 0.5kg",
+      "Pré-requisitos": "Poltergeist",
+      "Descrição / Efeitos": "Arremessa uma lâmina de arremesso com precisão mágica."
+    },
+    {
+      "Nome da Mágica": "Falar c/ Animais",
+      "Classe": "Comum",
+      "Escola / Colégio": "Animais",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "4 / 2 manter",
+      "Pré-requisitos": "Convocação de Animais",
+      "Descrição / Efeitos": "Permite comunicação verbal direta com uma espécie animal."
+    },
+    {
+      "Nome da Mágica": "Falsas Recordações",
+      "Classe": "Comum / R-IQ",
+      "Escola / Colégio": "Mente",
+      "Tempo de Operação": "5 seg",
+      "Duração": "Varia",
+      "Custo de Energia": "Varia",
+      "Pré-requisitos": "Amnésia, 6 outras mág. Controle da Mente",
+      "Descrição / Efeitos": "Implanta memórias falsas na mente do alvo."
+    },
+    {
+      "Nome da Mágica": "Fogo Fantasmagórico",
+      "Classe": "Área",
+      "Escola / Colégio": "Fogo",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "1 / 1 manter",
+      "Pré-requisitos": "Moldar Fogo ou Ilusão Simples",
+      "Descrição / Efeitos": "Cria chamas ilusórias que causam dor sem queimar."
+    },
+    {
+      "Nome da Mágica": "Forma de Planta",
+      "Classe": "Especial",
+      "Escola / Colégio": "Plantas",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 h",
+      "Custo de Energia": "5 / 2 manter",
+      "Pré-requisitos": "AM, 6 mág. Plantas",
+      "Descrição / Efeitos": "Transforma o mago temporariamente em uma planta."
+    },
+    {
+      "Nome da Mágica": "Geolocomoção",
+      "Classe": "Comum",
+      "Escola / Colégio": "Terra",
+      "Tempo de Operação": "1 seg",
+      "Duração": "30 seg",
+      "Custo de Energia": "4 / 3 manter",
+      "Pré-requisitos": "Moldar Pedra",
+      "Descrição / Efeitos": "Permite mover-se através de rocha ou terra como se fosse água."
+    },
+    {
+      "Nome da Mágica": "Geovisão",
+      "Classe": "Terra",
+      "Escola / Colégio": "Terra / Conhec.",
+      "Tempo de Operação": "1 seg",
+      "Duração": "30 seg",
+      "Custo de Energia": "2 / 10m",
+      "Pré-requisitos": "Moldar Terra",
+      "Descrição / Efeitos": "Permite enxergar através de paredes de terra ou pedra."
+    },
+    {
+      "Nome da Mágica": "Golem",
+      "Classe": "Encantamento",
+      "Escola / Colégio": "Encantamento",
+      "Tempo de Operação": "Variavel",
+      "Duração": "Permanente",
+      "Custo de Energia": "Varia",
+      "Pré-requisitos": "Moldar Terra, Animação",
+      "Descrição / Efeitos": "Cria uma estátua animada serva a partir de barro ou pedra."
+    },
+    {
+      "Nome da Mágica": "Golem de Ar",
+      "Classe": "Comum",
+      "Escola / Colégio": "Ar",
+      "Tempo de Operação": "10 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "5 / 3 manter",
+      "Pré-requisitos": "AM2, Aporte",
+      "Descrição / Efeitos": "Cria um construto de ar comprimido para combate."
+    },
+    {
+      "Nome da Mágica": "História",
+      "Classe": "Informação",
+      "Escola / Colégio": "Reconhecimento",
+      "Tempo de Operação": "10 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "4",
+      "Pré-requisitos": "AM, IQ 12+, 2 mág. Localizar",
+      "Descrição / Efeitos": "Revela a história e passado de um objeto inanimado."
+    },
+    {
+      "Nome da Mágica": "Identificação de Mágica",
+      "Classe": "Informação",
+      "Escola / Colégio": "Reconhecimento",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "2",
+      "Pré-requisitos": "Detecção de Magia",
+      "Descrição / Efeitos": "Identifica o tipo exato de mágica em um objeto ou ser."
+    },
+    {
+      "Nome da Mágica": "Imunidade à Dor",
+      "Classe": "Comum",
+      "Escola / Colégio": "Corpo",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "4 / 2 manter",
+      "Pré-requisitos": "AM 2, Dor",
+      "Descrição / Efeitos": "Suprime toda dor e choque numérico por ferimentos."
+    },
+    {
+      "Nome da Mágica": "Imunidade ao Fogo",
+      "Classe": "Comum",
+      "Escola / Colégio": "Fogo",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "2 por pessoa",
+      "Pré-requisitos": "Extinguir Fogo, Frio",
+      "Descrição / Efeitos": "Torna a pessoa ou objeto totalmente imune ao fogo."
+    },
+    {
+      "Nome da Mágica": "Inabilidade",
+      "Classe": "Comum / R-IQ",
+      "Escola / Colégio": "Corpo",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "Varia",
+      "Pré-requisitos": "Espasmo",
+      "Descrição / Efeitos": "Causa paralisia em um membro específico do corpo."
+    },
+    {
+      "Nome da Mágica": "Infravisão",
+      "Classe": "Comum",
+      "Escola / Colégio": "Luz & Trevas",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "3 / 1 manter",
+      "Pré-requisitos": "Visão Aguçada ou 5 mág. Luz",
+      "Descrição / Efeitos": "Permite enxergar no espectro infravermelho de calor."
+    },
+    {
+      "Nome da Mágica": "Jato de Água",
+      "Classe": "Comum",
+      "Escola / Colégio": "Água",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 seg",
+      "Custo de Energia": "1 a 3",
+      "Pré-requisitos": "Moldar Água",
+      "Descrição / Efeitos": "Dispara um forte jato de água pressurizada das mãos."
+    },
+    {
+      "Nome da Mágica": "Jato de Ar",
+      "Classe": "Comum",
+      "Escola / Colégio": "Ar",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 seg",
+      "Custo de Energia": "1 a 3",
+      "Pré-requisitos": "Semear Ventos",
+      "Descrição / Efeitos": "Projeta uma ráfia concentrada de ar para derrubar alvos."
+    },
+    {
+      "Nome da Mágica": "Jato de Chamas",
+      "Classe": "Comum",
+      "Escola / Colégio": "Fogo",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 seg",
+      "Custo de Energia": "1 a 3",
+      "Pré-requisitos": "Criar Fogo, Moldar Fogo",
+      "Descrição / Efeitos": "Emite um jato continuo de fogo da ponta dos dedos."
+    },
+    {
+      "Nome da Mágica": "Lealdade",
+      "Classe": "Comum / R-IQ",
+      "Escola / Colégio": "Mente",
+      "Tempo de Operação": "2 seg",
+      "Duração": "1 h",
+      "Custo de Energia": "2 / 2 manter",
+      "Pré-requisitos": "Bravura, 4 outras mág. Controle da Mente",
+      "Descrição / Efeitos": "Induz sentimento intenso de lealdade e devoção no alvo."
+    },
+    {
+      "Nome da Mágica": "Localizar Planta",
+      "Classe": "Informação",
+      "Escola / Colégio": "Plantas",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "2",
+      "Pré-requisitos": "Nenhum",
+      "Descrição / Efeitos": "Indica a direção e distância de uma planta específica."
+    },
+    {
+      "Nome da Mágica": "Localizar Terra",
+      "Classe": "Informação",
+      "Escola / Colégio": "Terra",
+      "Tempo de Operação": "10 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "3",
+      "Pré-requisitos": "Nenhum",
+      "Descrição / Efeitos": "Sinaliza a localização da fonte de terra/minério mais próxima."
+    },
+    {
+      "Nome da Mágica": "Loucura",
+      "Classe": "Comum / R-IQ",
+      "Escola / Colégio": "Mente",
+      "Tempo de Operação": "2 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "4 / 2 manter",
+      "Pré-requisitos": "Amnésia ou Embriaguez",
+      "Descrição / Efeitos": "Induz estado temporário de insanidade violenta ou pânico."
+    },
+    {
+      "Nome da Mágica": "Maldição",
+      "Classe": "Comum",
+      "Escola / Colégio": "Meta",
+      "Tempo de Operação": "Variavel",
+      "Duração": "Especial",
+      "Custo de Energia": "Varia",
+      "Pré-requisitos": "AM 2, 2 mág. 10 esc. dif.",
+      "Descrição / Efeitos": "Lança uma praga duradoura sobre uma pessoa ou objeto."
+    },
+    {
+      "Nome da Mágica": "Metamorfose",
+      "Classe": "Especial",
+      "Escola / Colégio": "Animais",
+      "Tempo de Operação": "3 seg",
+      "Duração": "1 h",
+      "Custo de Energia": "6 / 2 manter",
+      "Pré-requisitos": "AM + 6 outras mágicas",
+      "Descrição / Efeitos": "Transforma o mago em um animal de espécie específica."
+    },
+    {
+      "Nome da Mágica": "Murchar Planta",
+      "Classe": "Área / R-HT",
+      "Escola / Colégio": "Plantas",
+      "Tempo de Operação": "10 seg",
+      "Duração": "2 seg",
+      "Custo de Energia": "2",
+      "Pré-requisitos": "Crescimento de Plantas",
+      "Descrição / Efeitos": "Faza vegetação definhar e secar rapidamente."
+    },
+    {
+      "Nome da Mágica": "Nadar",
+      "Classe": "Comum",
+      "Escola / Colégio": "Água / Movimt.",
+      "Tempo de Operação": "3 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "6 / 3 manter",
+      "Pré-requisitos": "Moldar Água, Levitação",
+      "Descrição / Efeitos": "Permite nadar em alta velocidade sob a água."
+    },
+    {
+      "Nome da Mágica": "Neblina Mágica",
+      "Classe": "Área",
+      "Escola / Colégio": "Proteção",
+      "Tempo de Operação": "5 min",
+      "Duração": "10 h",
+      "Custo de Energia": "1/1",
+      "Pré-requisitos": "AM e Sentinela ou Escudo",
+      "Descrição / Efeitos": "Cria um nevoeiro defensivo que dificulta intrusões."
+    },
+    {
+      "Nome da Mágica": "Neutralizar Veneno",
+      "Classe": "Comum",
+      "Escola / Colégio": "Cura",
+      "Tempo de Operação": "30 seg",
+      "Duração": "Permanente",
+      "Custo de Energia": "5",
+      "Pré-requisitos": "Curar Doenças ou AM 3 + Testar Alimentos",
+      "Descrição / Efeitos": "Neutraliza venenos ou toxinas no organismo do alvo."
+    },
+    {
+      "Nome da Mágica": "Nuvem",
+      "Classe": "Área",
+      "Escola / Colégio": "Ar",
+      "Tempo de Operação": "10 seg",
+      "Duração": "10 min",
+      "Custo de Energia": "1/20",
+      "Pré-requisitos": "4 mág. Ar, 4 mág. Água",
+      "Descrição / Efeitos": "Gera espessa cobertura de nuvens no céu."
+    },
+    {
+      "Nome da Mágica": "Olho Mágico",
+      "Classe": "Informação",
+      "Escola / Colégio": "Reconhecimento",
+      "Tempo de Operação": "2 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "4 / 2 manter",
+      "Pré-requisitos": "Aptidão Mágica, Aporte, Visão Aguçada",
+      "Descrição / Efeitos": "Cria um olho flutuante invisível para espionagem."
+    },
+    {
+      "Nome da Mágica": "Passageiro Interno",
+      "Classe": "Comum",
+      "Escola / Colégio": "Animais",
+      "Tempo de Operação": "3 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "4 / 1 manter",
+      "Pré-requisitos": "Pelo menos 2 mágicas de Controle de Animais",
+      "Descrição / Efeitos": "Permite que a mente do mago viaje dentro do corpo de um animal."
+    },
+    {
+      "Nome da Mágica": "Pedra p/ Carne",
+      "Classe": "Comum",
+      "Escola / Colégio": "Terra",
+      "Tempo de Operação": "3 seg",
+      "Duração": "Permanente",
+      "Custo de Energia": "10 / hex",
+      "Pré-requisitos": "Terra p/ Pedra ou 4 mág. Terra",
+      "Descrição / Efeitos": "Transforma estátuas de pedra de volta em carne e osso."
+    },
+    {
+      "Nome da Mágica": "Pentagrama",
+      "Classe": "Especial",
+      "Escola / Colégio": "Meta",
+      "Tempo de Operação": "5 seg/hex",
+      "Duração": "Permanente",
+      "Custo de Energia": "10/hex",
+      "Pré-requisitos": "Escudo Anti-mágicas",
+      "Descrição / Efeitos": "Desenha um símbolo protetor que impede a entrada de espíritos e demônios."
+    },
+    {
+      "Nome da Mágica": "Percepção de Espíritos",
+      "Classe": "Informação / Área",
+      "Escola / Colégio": "Necromancia",
+      "Tempo de Operação": "0,5 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "0,5",
+      "Pré-requisitos": "Visão da Morte ou Percepção de Vida + AM",
+      "Descrição / Efeitos": "Detecta a presença de fantasmas, espíritos ou mortos-vivos."
+    },
+    {
+      "Nome da Mágica": "Poltergeist",
+      "Classe": "Comum",
+      "Escola / Colégio": "Movimento",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "1",
+      "Pré-requisitos": "Aporte",
+      "Descrição / Efeitos": "Move e arremessa pequeno objetos inanimados no ar."
+    },
+    {
+      "Nome da Mágica": "Purificação de Alimentos",
+      "Classe": "Área",
+      "Escola / Colégio": "Alimentos",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Permanente",
+      "Custo de Energia": "1 por 0.5kg",
+      "Pré-requisitos": "Preservar Alimentos ou Deteriorar",
+      "Descrição / Efeitos": "Limpa toxinas e deterioração em comidas e bebidas."
+    },
+    {
+      "Nome da Mágica": "Resistência ao Fogo",
+      "Classe": "Área",
+      "Escola / Colégio": "Fogo",
+      "Tempo de Operação": "5 min",
+      "Duração": "1 dia",
+      "Custo de Energia": "3",
+      "Pré-requisitos": "Extinguir Fogo",
+      "Descrição / Efeitos": "Protege criaturas ou objetos contra altas temperaturas e chamas."
+    },
+    {
+      "Nome da Mágica": "Respirar Água",
+      "Classe": "Comum",
+      "Escola / Colégio": "Ar / Água",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "4 / 2 manter",
+      "Pré-requisitos": "Criar Ar, Dissipar Água",
+      "Descrição / Efeitos": "Permite extrair oxigênio e respirar embaixo d'água."
+    },
+    {
+      "Nome da Mágica": "Restauração",
+      "Classe": "Comum",
+      "Escola / Colégio": "Cura",
+      "Tempo de Operação": "1 min",
+      "Duração": "Permanente",
+      "Custo de Energia": "15",
+      "Pré-requisitos": "Cura Profunda",
+      "Descrição / Efeitos": "Restaura o uso de um membro incapacitado."
+    },
+    {
+      "Nome da Mágica": "Silêncio",
+      "Classe": "Área",
+      "Escola / Colégio": "Som",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "2 / 1 manter",
+      "Pré-requisitos": "Som",
+      "Descrição / Efeitos": "Cria uma zona de silêncio absoluto onde nenhum som é emitido."
+    },
+    {
+      "Nome da Mágica": "Sopro de Fogo",
+      "Classe": "Comum",
+      "Escola / Colégio": "Fogo",
+      "Tempo de Operação": "2 seg",
+      "Duração": "1 seg",
+      "Custo de Energia": "1 a 4",
+      "Pré-requisitos": "AM, Jato de Chamas, Imunidade ao Fogo",
+      "Descrição / Efeitos": "Exala uma nuvem devastadora de chamas pela boca."
+    },
+    {
+      "Nome da Mágica": "Terremoto",
+      "Classe": "Área",
+      "Escola / Colégio": "Terra",
+      "Tempo de Operação": "30 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "2 / 2 manter",
+      "Pré-requisitos": "AM 2, 6 mág. Terra inc. Geovisão",
+      "Descrição / Efeitos": "Provoca abalos sísmicos intensos no solo afetado."
+    },
+    {
+      "Nome da Mágica": "Terror",
+      "Classe": "Área / R-IQ",
+      "Escola / Colégio": "Mente",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "4",
+      "Pré-requisitos": "Medo",
+      "Descrição / Efeitos": "Induz pânico cego e fuga incontrolável nas vítimas."
+    },
+    {
+      "Nome da Mágica": "Toque Mortal",
+      "Classe": "Comum",
+      "Escola / Colégio": "Corpo",
+      "Tempo de Operação": "1 seg",
+      "Duração": "Instantânea",
+      "Custo de Energia": "1 a 3",
+      "Pré-requisitos": "Restaurar, Cores",
+      "Descrição / Efeitos": "Infringe dano direto e doloroso ao tocar a vítima."
+    },
+    {
+      "Nome da Mágica": "Torpor",
+      "Classe": "Comum / R-HT",
+      "Escola / Colégio": "Mente",
+      "Tempo de Operação": "2 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "2",
+      "Pré-requisitos": "Atrofiar Membro",
+      "Descrição / Efeitos": "Induz letargia pesada e lentidão nos reflexos."
+    },
+    {
+      "Nome da Mágica": "Trocar de Corpo",
+      "Classe": "Comum / R-IQ",
+      "Escola / Colégio": "Comunicação",
+      "Tempo de Operação": "1 h",
+      "Duração": "Permanente",
+      "Custo de Energia": "120",
+      "Pré-requisitos": "Possessão Permanente, Aprisionar Alma",
+      "Descrição / Efeitos": "Troca permanentemente a mente do mago com a de outra pessoa."
+    },
+    {
+      "Nome da Mágica": "Vozes",
+      "Classe": "Comum",
+      "Escola / Colégio": "Som",
+      "Tempo de Operação": "1 seg",
+      "Duração": "1 min",
+      "Custo de Energia": "2 / 1 manter",
+      "Pré-requisitos": "Som",
+      "Descrição / Efeitos": "Projeta vozes ilusórias ou ecos em um ponto distante."
+    },
+    {
+      "Nome da Mágica": "Vulcão",
+      "Classe": "Comum",
+      "Escola / Colégio": "Terra",
+      "Tempo de Operação": "1 h",
+      "Duração": "1 dia",
+      "Custo de Energia": "15/10",
+      "Pré-requisitos": "Terremoto, 6 mágicas de Fogo",
+      "Descrição / Efeitos": "Abre uma fissura vulcânica expelindo magma e cinzas."
+    }
+  ],
+  "weapons": [
+    {
+      "Arma": "Gládio (Espada Curta)",
+      "Categoria": "Espada Curta",
+      "Tipo Dano": "Corte / Perf",
+      "Dano Básico": "BAL / GDP",
+      "Alcance": "1",
+      "Custo ($)": "$400",
+      "Peso (kg)": "1,0 kg",
+      "ST Mín": "7",
+      "Observações": "Arma versátil de 1 mão."
+    },
+    {
+      "Arma": "Montante / Espadão",
+      "Categoria": "Espada 2 Mãos",
+      "Tipo Dano": "Corte / Cont",
+      "Dano Básico": "BAL+3 / GDP+2",
+      "Alcance": "1,2",
+      "Custo ($)": "$800",
+      "Peso (kg)": "3,5 kg",
+      "ST Mín": "12",
+      "Observações": "Exige 2 mãos; alto dano de corte."
+    },
+    {
+      "Arma": "Cimitarra de 2 Mãos",
+      "Categoria": "Espada 2 Mãos",
+      "Tipo Dano": "Corte / Cont",
+      "Dano Básico": "BAL+2 / GDP+2",
+      "Alcance": "1,2",
+      "Custo ($)": "$650",
+      "Peso (kg)": "2,5 kg",
+      "ST Mín": "10",
+      "Observações": "Lâmina curva de duas mãos."
+    },
+    {
+      "Arma": "Machado de Combate",
+      "Categoria": "Machado/Maça",
+      "Tipo Dano": "Corte",
+      "Dano Básico": "BAL+3",
+      "Alcance": "1,2*",
+      "Custo ($)": "$100",
+      "Peso (kg)": "4,0 kg",
+      "ST Mín": "13",
+      "Observações": "Exige 1 turno p/ preparar após golpe."
+    },
+    {
+      "Arma": "Martelo de Combate",
+      "Categoria": "Machado/Maça",
+      "Tipo Dano": "Perf",
+      "Dano Básico": "BAL+3",
+      "Alcance": "1,2*",
+      "Custo ($)": "$100",
+      "Peso (kg)": "3,5 kg",
+      "ST Mín": "13",
+      "Observações": "Perfura armadura; pode ficar preso."
+    },
+    {
+      "Arma": "Malho",
+      "Categoria": "Machado/Maça",
+      "Tipo Dano": "Cont",
+      "Dano Básico": "BAL+4",
+      "Alcance": "1,2*",
+      "Custo ($)": "$80",
+      "Peso (kg)": "6,0 kg",
+      "ST Mín": "14",
+      "Observações": "Marreta pesada de duas mãos."
+    },
+    {
+      "Arma": "Alabarda",
+      "Categoria": "Arma de Haste",
+      "Tipo Dano": "Corte / Perf",
+      "Dano Básico": "BAL+5 / GDP+3",
+      "Alcance": "2,3*",
+      "Custo ($)": "$150",
+      "Peso (kg)": "6,0 kg",
+      "ST Mín": "13",
+      "Observações": "Longo alcance; 2 turnos p/ preparar."
+    },
+    {
+      "Arma": "Acha d'Armas",
+      "Categoria": "Arma de Haste",
+      "Tipo Dano": "Corte / Cont",
+      "Dano Básico": "BAL+4",
+      "Alcance": "2,3*",
+      "Custo ($)": "$120",
+      "Peso (kg)": "5,0 kg",
+      "ST Mín": "12",
+      "Observações": "Machado longo de haste."
+    },
+    {
+      "Arma": "Lança",
+      "Categoria": "Lança",
+      "Tipo Dano": "Perf",
+      "Dano Básico": "GDP+2 (1M) / GDP+3 (2M)",
+      "Alcance": "1,2*",
+      "Custo ($)": "$40",
+      "Peso (kg)": "2,0 kg",
+      "ST Mín": "9",
+      "Observações": "Empunhada c/ 1 ou 2 mãos; arremessável."
+    },
+    {
+      "Arma": "Dardo",
+      "Categoria": "Lança / Arremesso",
+      "Tipo Dano": "Perf",
+      "Dano Básico": "GDP+1",
+      "Alcance": "1",
+      "Custo ($)": "$30",
+      "Peso (kg)": "1,0 kg",
+      "ST Mín": "-",
+      "Observações": "Lança leve para arremesso."
+    },
+    {
+      "Arma": "Bastão",
+      "Categoria": "Bastão",
+      "Tipo Dano": "Cont",
+      "Dano Básico": "BAL+2 / GDP+2",
+      "Alcance": "1,2",
+      "Custo ($)": "$10",
+      "Peso (kg)": "2,0 kg",
+      "ST Mín": "6",
+      "Observações": "Aparar vale 2/3 do NH."
+    },
+    {
+      "Arma": "Faca Pequena",
+      "Categoria": "Perto / Arremesso",
+      "Tipo Dano": "Perf / Corte",
+      "Dano Básico": "GDP-1 / GDP-3",
+      "Alcance": "0, ST",
+      "Custo ($)": "$30",
+      "Peso (kg)": "0,25 kg",
+      "ST Mín": "-",
+      "Observações": "Faca utilitária ou arremesso."
+    },
+    {
+      "Arma": "Adaga",
+      "Categoria": "Perto",
+      "Tipo Dano": "Perf",
+      "Dano Básico": "GDP-1",
+      "Alcance": "0, ST",
+      "Custo ($)": "$20",
+      "Peso (kg)": "0,10 kg",
+      "ST Mín": "-",
+      "Observações": "Lâmina perfurante pequena."
+    },
+    {
+      "Arma": "Facão",
+      "Categoria": "Faca / Arremesso",
+      "Tipo Dano": "Corte / Perf",
+      "Dano Básico": "GDP / GDP",
+      "Alcance": "0, ST+5",
+      "Custo ($)": "$40",
+      "Peso (kg)": "0,50 kg",
+      "ST Mín": "-",
+      "Observações": "Faca grande/facão."
+    },
+    {
+      "Arma": "Arco Curto",
+      "Categoria": "Projétil (Arco)",
+      "Tipo Dano": "Perf",
+      "Dano Básico": "GDP",
+      "Alcance": "STx10 / STx15",
+      "Custo ($)": "$50",
+      "Peso (kg)": "1,0 kg",
+      "ST Mín": "7",
+      "Observações": "TR 12, Prec 1, Dano Máx 1D+3."
+    },
+    {
+      "Arma": "Arco Médio",
+      "Categoria": "Projétil (Arco)",
+      "Tipo Dano": "Perf",
+      "Dano Básico": "GDP+1",
+      "Alcance": "STx15 / STx20",
+      "Custo ($)": "$100",
+      "Peso (kg)": "1,0 kg",
+      "ST Mín": "10",
+      "Observações": "TR 13, Prec 2, Dano Máx 1D+4."
+    },
+    {
+      "Arma": "Arco Longo",
+      "Categoria": "Projétil (Arco)",
+      "Tipo Dano": "Perf",
+      "Dano Básico": "GDP+2",
+      "Alcance": "STx15 / STx20",
+      "Custo ($)": "$200",
+      "Peso (kg)": "1,5 kg",
+      "ST Mín": "11",
+      "Observações": "TR 15, Prec 3, Dano Máx 1D+4."
+    },
+    {
+      "Arma": "Besta",
+      "Categoria": "Projétil (Besta)",
+      "Tipo Dano": "Perf",
+      "Dano Básico": "GDP+4",
+      "Alcance": "STx20 / STx25",
+      "Custo ($)": "$150",
+      "Peso (kg)": "3,0 kg",
+      "ST Mín": "7",
+      "Observações": "TR 12, Prec 4, 4 turnos recarga."
+    },
+    {
+      "Arma": "Funda",
+      "Categoria": "Projétil (Funda)",
+      "Tipo Dano": "Cont",
+      "Dano Básico": "BAL",
+      "Alcance": "STx6 / STx10",
+      "Custo ($)": "$10",
+      "Peso (kg)": "0,25 kg",
+      "ST Mín": "-",
+      "Observações": "Lança pedras; 2 turnos recarga."
+    }
+  ],
+  "armor_shields": [
+    {
+      "Item": "Roupa de Verão",
+      "Categoria": "Armadura Leve",
+      "NT": "Qualquer",
+      "DP": "0",
+      "RD": "0",
+      "Custo ($)": "$20",
+      "Peso (kg)": "1,0 kg",
+      "Observações": "Roupas comuns sem proteção."
+    },
+    {
+      "Item": "Roupa de Inverno",
+      "Categoria": "Armadura Leve",
+      "NT": "Qualquer",
+      "DP": "0",
+      "RD": "1",
+      "Custo ($)": "$60",
+      "Peso (kg)": "2,5 kg",
+      "Observações": "Proteção térmica e cortes leves (RD 1)."
+    },
+    {
+      "Item": "Laudel (Acolchoado)",
+      "Categoria": "Tronco / Membros",
+      "NT": "1-4",
+      "DP": "1",
+      "RD": "1",
+      "Custo ($)": "$180",
+      "Peso (kg)": "7,0 kg",
+      "Observações": "Algodão acolchoado ($30/3kg tronco)."
+    },
+    {
+      "Item": "Coura (Couro Leve)",
+      "Categoria": "Tronco / Braços",
+      "NT": "1-4",
+      "DP": "1",
+      "RD": "1",
+      "Custo ($)": "$210",
+      "Peso (kg)": "5,0 kg",
+      "Observações": "Couro leve e flexível ($50/2kg tronco)."
+    },
+    {
+      "Item": "Loriga de Couro",
+      "Categoria": "Armadura",
+      "NT": "1-4",
+      "DP": "2",
+      "RD": "2",
+      "Custo ($)": "$350",
+      "Peso (kg)": "10,0 kg",
+      "Observações": "Couro curtido grosso ($100/4,5kg tronco)."
+    },
+    {
+      "Item": "Cota de Malha",
+      "Categoria": "Armadura",
+      "NT": "3-4",
+      "DP": "3",
+      "RD": "4",
+      "Custo ($)": "$550",
+      "Peso (kg)": "22,5 kg",
+      "Observações": "Malha de aço encadeada ($230/12kg tronco)."
+    },
+    {
+      "Item": "Loriga de Escamas",
+      "Categoria": "Armadura",
+      "NT": "2-4",
+      "DP": "3",
+      "RD": "4",
+      "Custo ($)": "$750",
+      "Peso (kg)": "25,0 kg",
+      "Observações": "Discos de metal sobre couro ($420/17kg tronco)."
+    },
+    {
+      "Item": "Armadura Mista (Placa/Cota)",
+      "Categoria": "Armadura",
+      "NT": "2-4",
+      "DP": "4",
+      "RD": "5",
+      "Custo ($)": "$2.000",
+      "Peso (kg)": "35,0 kg",
+      "Observações": "Combinação pesada de placas e malha."
+    },
+    {
+      "Item": "Armadura de Placas",
+      "Categoria": "Armadura Completa",
+      "NT": "3-4",
+      "DP": "4",
+      "RD": "6",
+      "Custo ($)": "$4.000",
+      "Peso (kg)": "45,0 kg",
+      "Observações": "Placas articuladas de aço sob medida."
+    },
+    {
+      "Item": "Armadura de Placas Reforçada",
+      "Categoria": "Armadura Completa",
+      "NT": "3-4",
+      "DP": "4",
+      "RD": "7",
+      "Custo ($)": "$6.000",
+      "Peso (kg)": "55,0 kg",
+      "Observações": "Aço de alta qualidade e espessura."
+    },
+    {
+      "Item": "Colete de Campanha",
+      "Categoria": "Armadura Moderna",
+      "NT": "6",
+      "DP": "2",
+      "RD": "3",
+      "Custo ($)": "$220",
+      "Peso (kg)": "8,5 kg",
+      "Observações": "Protege o tronco contra estilhaços."
+    },
+    {
+      "Item": "Kevlar Leve",
+      "Categoria": "Armadura Moderna",
+      "NT": "7",
+      "DP": "2",
+      "RD": "4",
+      "Custo ($)": "$220",
+      "Peso (kg)": "2,5 kg",
+      "Observações": "Tecido de balística leve para o tronco."
+    },
+    {
+      "Item": "Kevlar Pesado",
+      "Categoria": "Armadura Moderna",
+      "NT": "7",
+      "DP": "2",
+      "RD": "12",
+      "Custo ($)": "$420",
+      "Peso (kg)": "4,5 kg",
+      "Observações": "Proteção reforçada contra disparos."
+    },
+    {
+      "Item": "Colete à Prova de Balas",
+      "Categoria": "Armadura Moderna",
+      "NT": "7+",
+      "DP": "4",
+      "RD": "15",
+      "Custo ($)": "$270",
+      "Peso (kg)": "11,0 kg",
+      "Observações": "Colete policial/militar pesado."
+    },
+    {
+      "Item": "Reflec",
+      "Categoria": "Armadura Futurista",
+      "NT": "8-9",
+      "DP": "6",
+      "RD": "2",
+      "Custo ($)": "$320",
+      "Peso (kg)": "2,0 kg",
+      "Observações": "Proteção refletora contra lasers."
+    },
+    {
+      "Item": "Blindagem Individual",
+      "Categoria": "Armadura Futurista",
+      "NT": "8+",
+      "DP": "6",
+      "RD": "25",
+      "Custo ($)": "$1.520",
+      "Peso (kg)": "16,0 kg",
+      "Observações": "Traje rígido de alta tecnologia."
+    },
+    {
+      "Item": "Armadura de Combate Reforçada",
+      "Categoria": "Armadura Futurista",
+      "NT": "9+",
+      "DP": "6",
+      "RD": "50",
+      "Custo ($)": "$2.520",
+      "Peso (kg)": "36,0 kg",
+      "Observações": "Exoesqueleto motorizado BPC."
+    },
+    {
+      "Item": "Broquel",
+      "Categoria": "Escudo",
+      "NT": "Qualquer",
+      "DP": "1",
+      "RD": "-",
+      "Custo ($)": "$25",
+      "Peso (kg)": "1,0 kg",
+      "Observações": "Escudo pequeno de punho (Dano 5/20)."
+    },
+    {
+      "Item": "Escudo Pequeno",
+      "Categoria": "Escudo",
+      "NT": "Qualquer",
+      "DP": "2",
+      "RD": "-",
+      "Custo ($)": "$40",
+      "Peso (kg)": "4,0 kg",
+      "Observações": "Escudo circular leve (Dano 5/30)."
+    },
+    {
+      "Item": "Escudo Médio",
+      "Categoria": "Escudo",
+      "NT": "Qualquer",
+      "DP": "3",
+      "RD": "-",
+      "Custo ($)": "$60",
+      "Peso (kg)": "7,0 kg",
+      "Observações": "Escudo militar padrão (Dano 7/40)."
+    },
+    {
+      "Item": "Escudo Grande",
+      "Categoria": "Escudo",
+      "NT": "Qualquer",
+      "DP": "4",
+      "RD": "-",
+      "Custo ($)": "$90",
+      "Peso (kg)": "12,0 kg",
+      "Observações": "Pavês / Escudo de corpo (Dano 9/60)."
+    },
+    {
+      "Item": "Escudo de Força",
+      "Categoria": "Escudo Futurista",
+      "NT": "11+",
+      "DP": "4",
+      "RD": "-",
+      "Custo ($)": "$1.500",
+      "Peso (kg)": "0,2 kg",
+      "Observações": "Gerador de campo de força no pulso."
+    }
+  ],
+  "general_items": [
+    {
+      "Item": "Equipamento Básico Pessoal",
+      "Categoria": "Campanha Medieval",
+      "NT": "1-4",
+      "Custo ($)": "$5",
+      "Peso (kg)": "0,0 kg",
+      "Descrição / Uso": "Colher, garfo, xícara, pederneira, toalha (-2 Sobrevivência sem ele)."
+    },
+    {
+      "Item": "Equipamento Básico de Grupo",
+      "Categoria": "Campanha Medieval",
+      "NT": "1-4",
+      "Custo ($)": "$50",
+      "Peso (kg)": "10,0 kg",
+      "Descrição / Uso": "Panelas, machadinha, corda para grupo de 3 a 8 pessoas."
+    },
+    {
+      "Item": "Tocha",
+      "Categoria": "Iluminação",
+      "NT": "1-4",
+      "Custo ($)": "$3",
+      "Peso (kg)": "0,5 kg",
+      "Descrição / Uso": "Queima durante 1 hora."
+    },
+    {
+      "Item": "Lampião",
+      "Categoria": "Iluminação",
+      "NT": "1-4",
+      "Custo ($)": "$20",
+      "Peso (kg)": "1,0 kg",
+      "Descrição / Uso": "Lampião a óleo de metal."
+    },
+    {
+      "Item": "Combustível para Lampião (0,5L)",
+      "Categoria": "Suprimento",
+      "NT": "1-4",
+      "Custo ($)": "$2",
+      "Peso (kg)": "0,5 kg",
+      "Descrição / Uso": "Dura 24 horas de iluminação."
+    },
+    {
+      "Item": "Barraca (1 pessoa)",
+      "Categoria": "Abrigo",
+      "NT": "1-4",
+      "Custo ($)": "$50",
+      "Peso (kg)": "2,5 kg",
+      "Descrição / Uso": "Inclui cordas; dispensa estacas."
+    },
+    {
+      "Item": "Barraca (2 pessoas)",
+      "Categoria": "Abrigo",
+      "NT": "1-4",
+      "Custo ($)": "$80",
+      "Peso (kg)": "6,0 kg",
+      "Descrição / Uso": "Requer mastro de 1,80m."
+    },
+    {
+      "Item": "Barraca (4 pessoas)",
+      "Categoria": "Abrigo",
+      "NT": "1-4",
+      "Custo ($)": "$150",
+      "Peso (kg)": "14,0 kg",
+      "Descrição / Uso": "Requer 2 mastros de 1,80m."
+    },
+    {
+      "Item": "Corda (3/8 pol - 10m)",
+      "Categoria": "Ferramenta/Escalada",
+      "NT": "Qualquer",
+      "Custo ($)": "$5",
+      "Peso (kg)": "0,7 kg",
+      "Descrição / Uso": "Suporta até 140 kg de tensão."
+    },
+    {
+      "Item": "Corda Grossa (3/4 pol - 10m)",
+      "Categoria": "Ferramenta/Escalada",
+      "NT": "Qualquer",
+      "Custo ($)": "$25",
+      "Peso (kg)": "2,5 kg",
+      "Descrição / Uso": "Suporta até 500 kg de tensão."
+    },
+    {
+      "Item": "Pedra de Amolar",
+      "Categoria": "Manutenção",
+      "NT": "Qualquer",
+      "Custo ($)": "$5",
+      "Peso (kg)": "0,5 kg",
+      "Descrição / Uso": "Afiação de lâminas e ferramentas."
+    },
+    {
+      "Item": "Mochila com Armação",
+      "Categoria": "Carga/Viagem",
+      "NT": "5-7",
+      "Custo ($)": "$100",
+      "Peso (kg)": "5,0 kg",
+      "Descrição / Uso": "Suporta até 45 kg de carga nas costas."
+    },
+    {
+      "Item": "Cantil Térmico (1 Litro)",
+      "Categoria": "Sobrevivência",
+      "NT": "5-7",
+      "Custo ($)": "$10",
+      "Peso (kg)": "0,5 kg",
+      "Descrição / Uso": "Transporte térmico de água (vazio)."
+    },
+    {
+      "Item": "Lanterna Elétrica",
+      "Categoria": "Iluminação",
+      "NT": "6-7",
+      "Custo ($)": "$10",
+      "Peso (kg)": "0,5 kg",
+      "Descrição / Uso": "Requer 3 pilhas ($1 cada)."
+    },
+    {
+      "Item": "Estojo de Primeiros Socorros",
+      "Categoria": "Médico",
+      "NT": "6-7",
+      "Custo ($)": "$30",
+      "Peso (kg)": "1,0 kg",
+      "Descrição / Uso": "+1 em testes de Primeiros Socorros."
+    },
+    {
+      "Item": "Kit de Sobrevivência",
+      "Categoria": "Médico/Sobrevivência",
+      "NT": "6-7",
+      "Custo ($)": "$100",
+      "Peso (kg)": "5,0 kg",
+      "Descrição / Uso": "+2 em testes de Sobrevivência."
+    },
+    {
+      "Item": "Maleta do Médico",
+      "Categoria": "Médico",
+      "NT": "6-7",
+      "Custo ($)": "$300",
+      "Peso (kg)": "7,0 kg",
+      "Descrição / Uso": "+2 em Primeiros Socorros e Cirurgia."
+    },
+    {
+      "Item": "Provisões Concentradas (1 sem.)",
+      "Categoria": "Alimento",
+      "NT": "Qualquer",
+      "Custo ($)": "$50",
+      "Peso (kg)": "1,0 kg",
+      "Descrição / Uso": "Ração de viagem desidratada/durável."
+    },
+    {
+      "Item": "Canivete Múltiplo Uso",
+      "Categoria": "Ferramenta",
+      "NT": "6-7",
+      "Custo ($)": "$25",
+      "Peso (kg)": "0,0 kg",
+      "Descrição / Uso": "Ferramenta compacta multiúso."
+    },
+    {
+      "Item": "Kit de Ferramentas",
+      "Categoria": "Ferramenta",
+      "NT": "6-7",
+      "Custo ($)": "$600",
+      "Peso (kg)": "18,0 kg",
+      "Descrição / Uso": "Equipamento básico para mecânicos."
+    }
+  ],
+  "metadata": {
+    "edition": "GURPS 3ª edição",
+    "source_files": [
+      "gurps_3e_elementos_basicos.xlsx",
+      "gurps_3e_magias.xlsx"
+    ],
+    "record_counts": {
+      "advantages": 41,
+      "disadvantages": 44,
+      "skills": 87,
+      "spells": 106,
+      "weapons": 19,
+      "armor_shields": 22,
+      "general_items": 20
+    },
+    "total_records": 339,
+    "deduplication": "As duas linhas de Relâmpago foram consolidadas em uma entrada; as descrições originais foram preservadas, separadas por quebra de linha."
+  }
+}

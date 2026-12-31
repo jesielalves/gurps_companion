@@ -3,6 +3,7 @@ import 'package:path/path.dart';
 
 import '../models/character.dart';
 import '../utils/id_generator.dart';
+import 'gurps_catalog_database.dart';
 
 class CharacterDatabase {
   // Instância única do banco de dados.
@@ -31,7 +32,7 @@ class CharacterDatabase {
 
     return await openDatabase(
       path,
-      version: 4,
+      version: 5,
       onCreate: _createDatabase,
       onUpgrade: _upgradeDatabase,
     );
@@ -89,6 +90,9 @@ class CharacterDatabase {
     ''');
 
     await _createCampaignSecurityTable(db);
+
+    // Cria e carrega o catálogo padrão GURPS 3ª edição.
+    await GurpsCatalogDatabase.createAndPopulate(db);
   }
 
   // Atualiza bancos de versões anteriores.
@@ -185,6 +189,11 @@ class CharacterDatabase {
     if (oldVersion < 4) {
       // Cria a tabela que armazenará os dados criptográficos.
       await _createCampaignSecurityTable(db);
+    }
+
+    if (oldVersion < 5) {
+      // Cria e carrega o catálogo padrão.
+      await GurpsCatalogDatabase.createAndPopulate(db);
     }
   }
 
