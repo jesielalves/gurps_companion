@@ -1,16 +1,8 @@
-
-
 import '../utils/id_generator.dart';
 
 class Character {
-  // ID numérico utilizado apenas no banco local.
   final int? id;
-
-  // Identificador compartilhado entre aparelhos.
   final String characterId;
-
-  // Identificador da campanha à qual pertence.
-  // Temporariamente anulável durante a adaptação das telas.
   final String? campaignId;
 
   final String name;
@@ -24,6 +16,10 @@ class Character {
 
   final int totalPoints;
 
+  // Controle financeiro.
+  final int startingMoney;
+  final int currentMoney;
+
   Character({
     this.id,
     String? characterId,
@@ -36,17 +32,18 @@ class Character {
     this.intelligence = 10,
     this.health = 10,
     this.totalPoints = 100,
+    this.startingMoney = 1000,
+    this.currentMoney = 1000,
   }) : characterId = characterId ?? generateUuid();
 
-  // Calcula o custo de um atributo.
   static int calculateAttributeCost(int level) {
     if (level <= 10) {
       return (level - 10) * 10;
     }
 
-    int cost = 0;
+    var cost = 0;
 
-    for (int currentLevel = 11;
+    for (var currentLevel = 11;
         currentLevel <= level;
         currentLevel++) {
       if (currentLevel <= 13) {
@@ -61,17 +58,15 @@ class Character {
     return cost;
   }
 
-  // Total de pontos gastos nos quatro atributos.
   int get attributePointsSpent =>
       calculateAttributeCost(strength) +
       calculateAttributeCost(dexterity) +
       calculateAttributeCost(intelligence) +
       calculateAttributeCost(health);
 
-  // Pontos ainda disponíveis.
-  int get availablePoints => totalPoints - attributePointsSpent;
+  int get availablePoints =>
+      totalPoints - attributePointsSpent;
 
-  // Características derivadas.
   int get hitPoints => strength;
 
   int get fatiguePoints => health;
@@ -80,22 +75,22 @@ class Character {
 
   int get basicMove => basicSpeed.floor();
 
-  // Converte o personagem para Map.
   Map<String, dynamic> toMap() => {
-    'id': id,
-    'characterId': characterId,
-    'campaignId': campaignId,
-    'name': name,
-    'appearance': appearance,
-    'history': history,
-    'strength': strength,
-    'dexterity': dexterity,
-    'intelligence': intelligence,
-    'health': health,
-    'totalPoints': totalPoints,
-  };
+        'id': id,
+        'characterId': characterId,
+        'campaignId': campaignId,
+        'name': name,
+        'appearance': appearance,
+        'history': history,
+        'strength': strength,
+        'dexterity': dexterity,
+        'intelligence': intelligence,
+        'health': health,
+        'totalPoints': totalPoints,
+        'startingMoney': startingMoney,
+        'currentMoney': currentMoney,
+      };
 
-  // Reconstrói o personagem a partir de um Map.
   factory Character.fromMap(Map<String, dynamic> map) {
     return Character(
       id: map['id'] as int?,
@@ -109,6 +104,8 @@ class Character {
       intelligence: map['intelligence'] as int,
       health: map['health'] as int,
       totalPoints: map['totalPoints'] as int,
+      startingMoney: map['startingMoney'] as int? ?? 1000,
+      currentMoney: map['currentMoney'] as int? ?? 1000,
     );
   }
 }
